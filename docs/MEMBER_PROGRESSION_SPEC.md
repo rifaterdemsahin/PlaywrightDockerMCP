@@ -95,6 +95,7 @@ Recommend courses from the member's bio keywords:
 - Friendly, short, emoji-led, one clear action, one link.
 - Personalise with **first name**, **current level**, **benefit**, **specific next step**, and **leaderboard motivation**.
 - Never shame inactivity; invite them back with a small first step.
+- **Check before sending, never spam:** always verify the message is not already in the member's Skool chat history (and not in the local `out/dm-sent.json` log) before sending. Send **once** per member per message version, verify it persisted on a fresh load, then record the hash. Never send duplicate messages; never bulk-blast members.
 - Rate-limit outreach; no automated bulk DMs without owner approval.
 
 ---
@@ -127,6 +128,7 @@ Recommend courses from the member's bio keywords:
 ## 7. 🛡️ Guardrails
 
 - **No unsolicited bulk DMs** — generate approved drafts; send in batches after review.
+- **Idempotent sending** (`scripts/skool-dm.mjs`): checks local `out/dm-sent.json` + opens the member's Skool chat and looks for the message markers. Only if absent does it send once, then re-opens the chat on a fresh load to confirm persistence before logging. A rerun is a no-op (`ALREADY_SENT_LOG=true` / `ALREADY_SENT_CHAT=true`).
 - **Privacy** — member PII (names, bios, activity) stays in local `out/` and is never committed/published.
 - **Accuracy** — only reference courses/links that exist in Delivery Pilot.
 - **Respect opt-outs** and Skool terms; keep messaging human-sounding and useful.
