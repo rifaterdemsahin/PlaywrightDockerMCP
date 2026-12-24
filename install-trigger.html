@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🚀 Install &amp; Trigger — Playwright Docker MCP</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="index.html">🎭 <span>Playwright</span> Docker MCP</a>
+      <nav class="main" aria-label="Main navigation">
+        <a href="index.html">🏠 Home</a>
+        <a href="how-it-works.html">⚙️ How it works</a>
+        <a href="what-it-does.html">🎯 What it does</a>
+        <a href="why-use-it.html">💡 Why use it</a>
+        <a href="install-trigger.html" aria-current="page">🚀 Install &amp; Trigger</a>
+        <a href="performance.html">⏱️ Performance</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">🚀 Setup + triggers</span>
+      <h1>Install &amp; trigger the MCP server</h1>
+      <p class="lead">
+        Everything runs through the official <code>@playwright/mcp</code> server. Install it
+        in Docker for reproducible AI-driven runs, and on the CLI for fast local iteration.
+      </p>
+    </section>
+
+    <section>
+      <h2>📦 1. CLI install</h2>
+      <pre><code>npm install --no-audit --no-fund
+npx playwright install chromium</code></pre>
+      <p class="muted">
+        Installs <code>@playwright/mcp@0.0.88</code>, <code>@modelcontextprotocol/sdk@1.32.3</code>,
+        and the local Chromium build. Measured: 1.70 s + 18.77 s.
+      </p>
+    </section>
+
+    <section>
+      <h2>🐳 2. Docker install</h2>
+      <pre><code>docker build -t playwright-docker-mcp:local .
+docker compose config
+docker compose run --rm -T playwright-mcp --help</code></pre>
+      <p class="muted">
+        Based on <code>mcr.microsoft.com/playwright:v1.66.1-noble</code>, installs dependencies
+        with <code>npm ci --omit=dev</code> and Chromium, then runs <code>playwright-mcp</code>
+        over stdio. Measured cold build: 54.61 s; image size 3.32 GB.
+      </p>
+    </section>
+
+    <section>
+      <h2>🔐 3. Export the Skool login</h2>
+      <pre><code>python3 scripts/export-skool-state.py</code></pre>
+      <p class="muted">
+        Decrypts the Chrome <code>Default</code> profile's <code>v10</code> cookies with the
+        macOS Keychain key and writes <code>.secrets/skool-state.json</code> (0600, gitignored).
+        Measured: 0.115 s for 15 cookies including <code>auth_token</code>.
+      </p>
+    </section>
+
+    <section>
+      <h2>▶️ 4. Trigger modes</h2>
+      <div class="cards">
+        <div class="card">
+          <span class="emoji">🧠</span>
+          <h3>Kilo MCP</h3>
+          <p class="muted">
+            <code>kilo.json</code> registers <code>playwright-docker</code> as a local MCP server
+            with <code>docker compose run --rm -T playwright-mcp</code>. Restart Kilo, then call
+            tools like <code>playwright-docker_browser_navigate</code>.
+          </p>
+        </div>
+        <div class="card">
+          <span class="emoji">🐳</span>
+          <h3>Script → Docker MCP</h3>
+          <pre style="margin: 10px 0 0;"><code>node scripts/mcp-run.mjs \
+  browser_navigate '{"url":"https://example.com"}'
+node scripts/skool-emoji.mjs \
+  --timing=out/skool-emoji-docker.json</code></pre>
+        </div>
+        <div class="card">
+          <span class="emoji">💻</span>
+          <h3>Script → CLI MCP</h3>
+          <pre style="margin: 10px 0 0;"><code>node scripts/mcp-run.mjs --cli \
+  browser_navigate '{"url":"https://example.com"}'
+node scripts/skool-emoji.mjs --cli</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>🎯 5. Skool emoji task</h2>
+      <p>The automation script performs this exact MCP tool chain in one browser session:</p>
+      <ol class="timeline">
+        <li><span class="dot">1</span><code>browser_navigate</code> → lesson page</li>
+        <li><span class="dot">2</span><code>browser_click</code> → open lesson editor</li>
+        <li><span class="dot">3</span><code>browser_type</code> → title <code>🧩 How to use Browser MCP</code></li>
+        <li><span class="dot">4</span><code>browser_click</code> → SAVE</li>
+        <li><span class="dot">5</span><code>browser_navigate</code> → reload</li>
+        <li><span class="dot">6</span><code>browser_evaluate</code> → verify title in header and sidebar</li>
+      </ol>
+      <p>
+        Result: <code>TITLE_UPDATED=true</code>, total wall time 6.14 s. See
+        <a href="what-it-does.html">🎯 What it does</a> for the before/after and
+        <a href="performance.html">⏱️ Performance</a> for the step breakdown.
+      </p>
+    </section>
+
+    <section>
+      <h2>🛠️ Flags that matter</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Flag</th><th>Why it is required</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>--browser chromium</code></td><td>The MCP default channel is <code>chrome</code>, which isn't in the Playwright image.</td></tr>
+            <tr><td><code>--isolated</code></td><td>Makes Playwright MCP actually load <code>--storage-state</code> instead of using a persistent profile.</td></tr>
+            <tr><td><code>--headless</code></td><td>Needed inside the container (no display server).</td></tr>
+            <tr><td><code>--no-sandbox</code></td><td>Required to run Chromium as root inside Docker.</td></tr>
+            <tr><td><code>--storage-state</code></td><td>Loads the exported Skool cookies into the isolated context.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>📄 Full documentation</h2>
+      <p>
+        <a href="docs/INSTALL_TRIGGER.md">📄 docs/INSTALL_TRIGGER.md</a> ·
+        <a href="docs/PERFORMANCE.md">⏱️ docs/PERFORMANCE.md</a>
+      </p>
+    </section>
+
+    <section class="explore">
+      <h2>🔗 Related pages</h2>
+      <div class="explore-grid">
+        <a href="index.html">🏠 Home <small>Back to overview</small></a>
+        <a href="how-it-works.html">⚙️ How it works <small>Understand the flow</small></a>
+        <a href="what-it-does.html">🎯 What it does <small>See the result</small></a>
+        <a href="why-use-it.html">💡 Why use it <small>Why this design</small></a>
+        <a href="performance.html">⏱️ Performance <small>Measured timings</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <span>🚀 Install &amp; Trigger · <a href="index.html">🏠 Home</a></span>
+      <span><a href="how-it-works.html">⚙️ How it works</a> · <a href="performance.html">⏱️ Performance</a> · <a href="docs/INSTALL_TRIGGER.md">📄 Raw doc</a></span>
+    </div>
+  </footer>
+</body>
+</html>

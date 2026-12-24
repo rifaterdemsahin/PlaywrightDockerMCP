@@ -1,0 +1,6 @@
+node_modules/
+.secrets/
+out/
+.playwright-mcp/
+*.log
+.DS_Store

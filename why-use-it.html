@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💡 Why Use It — Playwright Docker MCP</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="index.html">🎭 <span>Playwright</span> Docker MCP</a>
+      <nav class="main" aria-label="Main navigation">
+        <a href="index.html">🏠 Home</a>
+        <a href="how-it-works.html">⚙️ How it works</a>
+        <a href="what-it-does.html">🎯 What it does</a>
+        <a href="why-use-it.html" aria-current="page">💡 Why use it</a>
+        <a href="install-trigger.html">🚀 Install &amp; Trigger</a>
+        <a href="performance.html">⏱️ Performance</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">💡 Why this makes sense</span>
+      <h1>Why use Docker + Playwright MCP</h1>
+      <p class="lead">
+        Browser automation breaks when environments drift. Wrapping Playwright MCP in a
+        container makes the browser version, system libraries, and MCP server identical on
+        every machine — while still reusing the human's real logged-in browser session and
+        exposing everything as tools an AI can call.
+      </p>
+    </section>
+
+    <section>
+      <h2>✅ Core benefits</h2>
+      <div class="cards">
+        <div class="card">
+          <span class="emoji">📦</span>
+          <h3>Reproducible environment</h3>
+          <p class="muted">
+            Chromium, OS libraries, and <code>@playwright/mcp</code> are pinned in the
+            Dockerfile and lockfile. No "works on my machine" browser drift.
+          </p>
+        </div>
+        <div class="card">
+          <span class="emoji">🔐</span>
+          <h3>Real session reuse</h3>
+          <p class="muted">
+            No hardcoded passwords. Storage state is exported from the existing Chrome
+            profile, mounted read-only, and never committed (<code>.secrets/</code> is gitignored).
+          </p>
+        </div>
+        <div class="card">
+          <span class="emoji">🧠</span>
+          <h3>AI-native interface</h3>
+          <p class="muted">
+            MCP exposes browser actions as structured tools, so Kilo (or any MCP client)
+            can navigate, click, type, and verify without custom glue code.
+          </p>
+        </div>
+        <div class="card">
+          <span class="emoji">🧱</span>
+          <h3>Isolation</h3>
+          <p class="muted">
+            The container has its own browser and filesystem view. It only sees the mounted
+            state file and can't touch the host Chrome profile or other tabs.
+          </p>
+        </div>
+        <div class="card">
+          <span class="emoji">🔁</span>
+          <h3>Portable trigger paths</h3>
+          <p class="muted">
+            The same image works with Kilo via <code>kilo.json</code>, with scripts via
+            <code>mcp-run.mjs</code>, and locally via the CLI transport.
+          </p>
+        </div>
+        <div class="card">
+          <span class="emoji">⏱️</span>
+          <h3>Fast warm runs</h3>
+          <p class="muted">
+            After the 54.6 s cold build, a full Skool task takes ~6 s — container startup
+            is only ~0.6 s and the UI actions dominate.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>⚖️ Docker vs CLI transport</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Aspect</th><th>🐳 Docker MCP</th><th>💻 CLI MCP</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Setup</td><td>Build image (~55 s cold)</td><td>npm install + browser (~20 s)</td></tr>
+            <tr><td>Session connect</td><td>~0.6 s (compose overhead)</td><td>~0.2 s</td></tr>
+            <tr><td>Reproducibility</td><td>High — pinned OS libs + browser</td><td>Depends on host OS/browser</td></tr>
+            <tr><td>Isolation</td><td>Strong — container boundary</td><td>Host process boundary</td></tr>
+            <tr><td>Best for</td><td>Kilo, CI, repeatable runbooks</td><td>Fast local development</td></tr>
+            <tr><td>Auth state</td><td>Mounted read-only into container</td><td>Read from project <code>.secrets/</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>🤔 When it makes sense</h2>
+      <ul>
+        <li>✅ You need an AI agent to operate pages behind a login (classroom admin, SaaS dashboards, internal tools).</li>
+        <li>✅ You want the same browser automation to run on a laptop, a teammate's machine, or CI.</li>
+        <li>✅ You want tool calls that are auditable and repeatable instead of one-off UI clicks.</li>
+        <li>✅ You want a clean boundary between automation code and your everyday browser profile.</li>
+      </ul>
+      <div class="callout">
+        <p>
+          <strong>💡 Design choice:</strong> the Docker server handles the browser work,
+          while auth is a disposable artifact exported on demand. That keeps secrets out of
+          the repo and makes rotation simple — re-run <code>npm run state:export</code>.
+        </p>
+      </div>
+    </section>
+
+    <section class="explore">
+      <h2>🔗 Related pages</h2>
+      <div class="explore-grid">
+        <a href="index.html">🏠 Home <small>Back to overview</small></a>
+        <a href="how-it-works.html">⚙️ How it works <small>See the components</small></a>
+        <a href="what-it-does.html">🎯 What it does <small>See the Skool result</small></a>
+        <a href="install-trigger.html">🚀 Install &amp; Trigger <small>Set it up</small></a>
+        <a href="performance.html">⏱️ Performance <small>Check the timings</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <span>💡 Why use it · <a href="index.html">🏠 Home</a></span>
+      <span><a href="what-it-does.html">🎯 What it does</a> · <a href="how-it-works.html">⚙️ How it works</a> · <a href="install-trigger.html">🚀 Install &amp; Trigger</a></span>
+    </div>
+  </footer>
+</body>
+</html>

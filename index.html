@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🏠 Playwright Docker MCP — Project Home</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="index.html">🎭 <span>Playwright</span> Docker MCP</a>
+      <nav class="main" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">🏠 Home</a>
+        <a href="how-it-works.html">⚙️ How it works</a>
+        <a href="what-it-does.html">🎯 What it does</a>
+        <a href="why-use-it.html">💡 Why use it</a>
+        <a href="install-trigger.html">🚀 Install &amp; Trigger</a>
+        <a href="performance.html">⏱️ Performance</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">🐳 Docker + 🎭 Playwright + 🧠 MCP</span>
+      <h1>Browser automation that your AI can actually drive</h1>
+      <p class="lead">
+        A reproducible Playwright MCP project that runs the official
+        <code>@playwright/mcp</code> server in Docker and on the CLI, reuses a real
+        Chrome Skool session, and lets Kilo call browser tools over stdio.
+      </p>
+      <div>
+        <span class="pill ok">✅ Docker image built</span>
+        <span class="pill ok">✅ CLI server installed</span>
+        <span class="pill ok">✅ Skool lesson edited</span>
+        <span class="pill">🧩 Lesson title: 🧩 How to use Browser MCP</span>
+        <span class="pill">⏱️ Script run: 6.14 s</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>🧭 Explore the project</h2>
+      <div class="cards">
+        <a class="card" href="how-it-works.html">
+          <span class="emoji">⚙️</span>
+          <h3>How it works</h3>
+          <p class="muted">
+            The architecture: Chrome cookie export → Playwright storage state →
+            stdio MCP container → Kilo or scripted client.
+          </p>
+          <span class="go">Read the architecture →</span>
+        </a>
+        <a class="card" href="what-it-does.html">
+          <span class="emoji">🎯</span>
+          <h3>What it does</h3>
+          <p class="muted">
+            The MCP browser tools, the Skool emoji task from start to finish, and
+            the verified before/after result.
+          </p>
+          <span class="go">See it in action →</span>
+        </a>
+        <a class="card" href="why-use-it.html">
+          <span class="emoji">💡</span>
+          <h3>Why use it</h3>
+          <p class="muted">
+            Why Docker + MCP makes sense: isolation, reproducibility, auth reuse,
+            portability, and safe AI browser control.
+          </p>
+          <span class="go">Understand the value →</span>
+        </a>
+        <a class="card" href="install-trigger.html">
+          <span class="emoji">🚀</span>
+          <h3>Install &amp; Trigger</h3>
+          <p class="muted">
+            Exact install commands for Docker and CLI, cookie export, and every
+            way to trigger the MCP server.
+          </p>
+          <span class="go">Follow the setup →</span>
+        </a>
+        <a class="card" href="performance.html">
+          <span class="emoji">⏱️</span>
+          <h3>Performance</h3>
+          <p class="muted">
+            Measured install, build, connect, and per-tool timings — 1.7 s npm
+            install, 54.6 s Docker build, 6.14 s Skool task.
+          </p>
+          <span class="go">See the numbers →</span>
+        </a>
+        <a class="card" href="docs/INSTALL_TRIGGER.md">
+          <span class="emoji">📄</span>
+          <h3>Raw docs</h3>
+          <p class="muted">
+            Markdown source for the install/trigger guide and performance
+            report, ready for GitHub.
+          </p>
+          <span class="go">Open the markdown →</span>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>⚡ Quick start</h2>
+      <pre><code>npm install
+npx playwright install chromium
+python3 scripts/export-skool-state.py
+docker build -t playwright-docker-mcp:local .
+node scripts/skool-emoji.mjs --timing=out/skool-emoji-docker.json</code></pre>
+      <p class="muted">
+        Prefer the command-line transport? Run <code>node scripts/skool-emoji.mjs --cli</code>.
+        Prefer Kilo tools natively? The project <code>kilo.json</code> registers the
+        <code>playwright-docker</code> MCP server — restart Kilo and call
+        <code>playwright-docker_browser_navigate</code>.
+      </p>
+    </section>
+
+    <section class="explore">
+      <h2>🗺️ Page map</h2>
+      <div class="explore-grid">
+        <a href="how-it-works.html">⚙️ How it works <small>Architecture and data flow</small></a>
+        <a href="what-it-does.html">🎯 What it does <small>Tools and the Skool result</small></a>
+        <a href="why-use-it.html">💡 Why use it <small>Benefits and comparison</small></a>
+        <a href="install-trigger.html">🚀 Install &amp; Trigger <small>Commands and trigger modes</small></a>
+        <a href="performance.html">⏱️ Performance <small>Measured timings</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <span>🎭 Playwright Docker MCP · built 2026-12-24</span>
+      <span><a href="docs/INSTALL_TRIGGER.md">📄 Install &amp; Trigger</a> · <a href="docs/PERFORMANCE.md">⏱️ Performance</a></span>
+    </div>
+  </footer>
+</body>
+</html>

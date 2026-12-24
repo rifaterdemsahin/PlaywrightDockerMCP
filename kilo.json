@@ -1,0 +1,20 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "mcp": {
+    "playwright-docker": {
+      "type": "local",
+      "command": [
+        "docker",
+        "compose",
+        "-f",
+        "/Users/rifaterdemsahin/projects/PlaywrightDockerMCP/docker-compose.yml",
+        "run",
+        "--rm",
+        "-T",
+        "playwright-mcp"
+      ],
+      "enabled": true,
+      "timeout": 30000
+    }
+  }
+}

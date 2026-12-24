@@ -1,0 +1,19 @@
+services:
+  playwright-mcp:
+    build: .
+    image: playwright-docker-mcp:local
+    stdin_open: true
+    tty: false
+    init: true
+    ipc: host
+    volumes:
+      - ./.secrets:/state:ro
+    entrypoint: ["npx", "--no-install", "playwright-mcp"]
+    command:
+      - "--browser"
+      - "chromium"
+      - "--isolated"
+      - "--headless"
+      - "--no-sandbox"
+      - "--storage-state"
+      - "/state/skool-state.json"

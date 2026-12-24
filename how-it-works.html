@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⚙️ How It Works — Playwright Docker MCP</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="index.html">🎭 <span>Playwright</span> Docker MCP</a>
+      <nav class="main" aria-label="Main navigation">
+        <a href="index.html">🏠 Home</a>
+        <a href="how-it-works.html" aria-current="page">⚙️ How it works</a>
+        <a href="what-it-does.html">🎯 What it does</a>
+        <a href="why-use-it.html">💡 Why use it</a>
+        <a href="install-trigger.html">🚀 Install &amp; Trigger</a>
+        <a href="performance.html">⏱️ Performance</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">⚙️ Architecture</span>
+      <h1>How the Playwright MCP project works</h1>
+      <p class="lead">
+        Three layers: a <strong>Docker container</strong> that runs the official Playwright MCP
+        server, a <strong>storage state</strong> that carries the real Skool login into the
+        browser context, and an <strong>MCP client</strong> (Kilo or a small Node script) that
+        sends tool calls over stdio.
+      </p>
+    </section>
+
+    <section>
+      <h2>🧱 The pieces</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="emoji">🐳</span>
+          <h3>Docker image</h3>
+          <p class="muted">
+            <code>Dockerfile</code> starts from <code>mcr.microsoft.com/playwright:v1.66.1-noble</code>,
+            installs <code>@playwright/mcp@0.0.88</code> with <code>npm ci --omit=dev</code>,
+            and downloads Chromium. Entrypoint is <code>playwright-mcp</code>.
+          </p>
+        </div>
+        <div class="card">
+          <span class="emoji">🔐</span>
+          <h3>Auth state</h3>
+          <p class="muted">
+            <code>scripts/export-skool-state.py</code> copies the Chrome
+            <code>Default</code> cookie DB, decrypts <code>v10</code> cookies with the macOS
+            Keychain key, and writes <code>.secrets/skool-state.json</code>.
+          </p>
+        </div>
+        <div class="card">
+          <span class="emoji">🧠</span>
+          <h3>MCP client</h3>
+          <p class="muted">
+            <code>kilo.json</code> registers a local MCP server; <code>scripts/mcp-run.mjs</code>
+            does the same handshake with <code>@modelcontextprotocol/sdk</code> for scripted runs.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>🔄 Data flow</h2>
+      <div class="flow">
+        <div class="flow-row">
+          <div class="flow-box">
+            <strong>1. Chrome profile 🧑‍💻</strong>
+            Signed-in Skool session in Chrome <code>Default</code> profile.
+          </div>
+          <div class="flow-arrow">➜</div>
+          <div class="flow-box">
+            <strong>2. Export script 🔐</strong>
+            Keychain decrypt → <code>.secrets/skool-state.json</code> (0600, gitignored).
+          </div>
+          <div class="flow-arrow">➜</div>
+          <div class="flow-box">
+            <strong>3. Container mount 🐳</strong>
+            <code>./.secrets:/state:ro</code> → <code>--storage-state /state/skool-state.json</code>.
+          </div>
+        </div>
+        <div class="flow-row">
+          <div class="flow-box">
+            <strong>4. MCP stdio 🗣️</strong>
+            <code>docker compose run --rm -T playwright-mcp</code> speaks JSON-RPC over stdin/stdout.
+          </div>
+          <div class="flow-arrow">➜</div>
+          <div class="flow-box">
+            <strong>5. Browser tool call 🎭</strong>
+            Chromium (isolated, headless) executes <code>page.goto</code>, click, fill, evaluate.
+          </div>
+          <div class="flow-arrow">➜</div>
+          <div class="flow-box">
+            <strong>6. Result back to client ✅</strong>
+            Snapshot, evaluate result, or timing JSON in <code>out/</code>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>🧩 Two important flags</h2>
+      <div class="callout warn">
+        <p>
+          <strong>⚠️ <code>--browser chromium</code></strong> — Playwright MCP defaults to the
+          Chrome channel, but the Playwright Docker image ships Chromium, not Google Chrome.
+          Without this flag the first navigation fails with
+          <code>Chromium distribution 'chrome' is not found</code>.
+        </p>
+      </div>
+      <div class="callout warn">
+        <p>
+          <strong>⚠️ <code>--isolated</code></strong> — <code>--storage-state</code> is only loaded
+          in isolated sessions. Without <code>--isolated</code>, MCP uses a persistent profile and
+          ignores the storage state, so Skool renders the logged-out shell with a <strong>Log In</strong>
+          button. With both flags the page shows the logged-in user
+          (<em>Rifat Erdem Sahin</em>) and edit controls.
+        </p>
+      </div>
+      <div class="callout">
+        <p>
+          <strong>✅ Verified flow:</strong> Docker container start → MCP initialize →
+          <code>browser_navigate</code> → logged-in Skool lesson page with editable title.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>🗂️ Project layout</h2>
+      <pre><code>PlaywrightDockerMCP/
+├── Dockerfile
+├── docker-compose.yml
+├── kilo.json
+├── package.json
+├── package-lock.json
+├── scripts/
+│   ├── export-skool-state.py
+│   ├── mcp-run.mjs
+│   └── skool-emoji.mjs
+├── docs/
+│   ├── INSTALL_TRIGGER.md
+│   └── PERFORMANCE.md
+├── assets/style.css
+├── index.html
+├── how-it-works.html
+├── what-it-does.html
+├── why-use-it.html
+├── install-trigger.html
+└── performance.html</code></pre>
+    </section>
+
+    <section class="explore">
+      <h2>🔗 Related pages</h2>
+      <div class="explore-grid">
+        <a href="index.html">🏠 Home <small>Back to overview</small></a>
+        <a href="what-it-does.html">🎯 What it does <small>See the Skool result</small></a>
+        <a href="why-use-it.html">💡 Why use it <small>Benefits of this setup</small></a>
+        <a href="install-trigger.html">🚀 Install &amp; Trigger <small>Run it yourself</small></a>
+        <a href="performance.html">⏱️ Performance <small>How fast it runs</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <span>⚙️ How it works · <a href="index.html">🏠 Home</a></span>
+      <span><a href="what-it-does.html">🎯 What it does</a> · <a href="install-trigger.html">🚀 Install &amp; Trigger</a> · <a href="docs/INSTALL_TRIGGER.md">📄 Raw doc</a></span>
+    </div>
+  </footer>
+</body>
+</html>

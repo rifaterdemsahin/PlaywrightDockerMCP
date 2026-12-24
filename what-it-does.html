@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎯 What It Does — Playwright Docker MCP</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="index.html">🎭 <span>Playwright</span> Docker MCP</a>
+      <nav class="main" aria-label="Main navigation">
+        <a href="index.html">🏠 Home</a>
+        <a href="how-it-works.html">⚙️ How it works</a>
+        <a href="what-it-does.html" aria-current="page">🎯 What it does</a>
+        <a href="why-use-it.html">💡 Why use it</a>
+        <a href="install-trigger.html">🚀 Install &amp; Trigger</a>
+        <a href="performance.html">⏱️ Performance</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">🎯 Capabilities + real result</span>
+      <h1>What this project does</h1>
+      <p class="lead">
+        It gives an AI client a real browser it can control: navigate, snapshot, click,
+        type, evaluate JavaScript, take screenshots, and upload files — with the user's
+        existing logged-in sessions. The first live task was renaming a Skool lesson
+        title with an emoji.
+      </p>
+    </section>
+
+    <section>
+      <h2>🧰 Browser tools exposed over MCP</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Tool</th><th>What it does</th><th>Used in this project</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>browser_navigate</code></td><td>Opens a URL and returns page title/snapshot</td><td>Opens the Skool lesson page + reload verify</td></tr>
+            <tr><td><code>browser_snapshot</code></td><td>ARIA/accessibility tree of the page</td><td>Inspection and exploration</td></tr>
+            <tr><td><code>browser_click</code></td><td>Clicks by snapshot ref or CSS selector</td><td>Opens lesson editor, clicks SAVE</td></tr>
+            <tr><td><code>browser_type</code></td><td>Fills an input or editable element</td><td>Sets title to <code>🧩 How to use Browser MCP</code></td></tr>
+            <tr><td><code>browser_evaluate</code></td><td>Runs JS in the page context</td><td>Verifies title and sidebar text</td></tr>
+            <tr><td><code>browser_take_screenshot</code></td><td>Captures PNG/JPEG/WebP</td><td>Available for visual checks</td></tr>
+            <tr><td><code>browser_network_requests</code></td><td>Lists requests made by the page</td><td>Debugged auth/WAF behavior</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>🪄 The Skool lesson task</h2>
+      <p>
+        Target:
+        <a href="https://www.skool.com/delivery-pilot-8938/classroom/2ed69230?md=b1adf196b4734b97a92625d30c69889e">
+          Delivery Pilot → ☀️ Everyday AI Usage → How to use Browser MCP
+        </a>
+      </p>
+      <div class="before-after">
+        <div class="card">
+          <span class="tag">Before</span>
+          How to use Browser MCP
+        </div>
+        <div class="card after">
+          <span class="tag">After</span>
+          🧩 How to use Browser MCP
+        </div>
+      </div>
+      <div class="before-after">
+        <div class="card">
+          <span class="tag">Verified page title</span>
+          🧩 How to use Browser MCP - ☀️ Everyday AI Usage: Email, Writing &amp; Planning · Delivery Pilot
+        </div>
+        <div class="card">
+          <span class="tag">Sidebar entries</span>
+          🧩 How to use Browser MCP (updated in 2 places)
+        </div>
+      </div>
+      <p>
+        <span class="pill ok">✅ persisted after reload</span>
+        <span class="pill ok">✅ 6 MCP tool calls</span>
+        <span class="pill">⏱️ 6.14 s total</span>
+      </p>
+    </section>
+
+    <section>
+      <h2>🎬 Execution sequence</h2>
+      <ol class="timeline">
+        <li><span class="dot">1</span><strong>Navigate</strong> to the lesson page with the logged-in storage state → page shows the owner account and editable lesson header.</li>
+        <li><span class="dot">2</span><strong>Click the lesson options button</strong> → the title becomes an <code>input[placeholder="Title"]</code> and SAVE appears.</li>
+        <li><span class="dot">3</span><strong>Fill the title</strong> with <code>🧩 How to use Browser MCP</code>.</li>
+        <li><span class="dot">4</span><strong>Click SAVE</strong> → Skool persists the new title and updates the document title.</li>
+        <li><span class="dot">5</span><strong>Reload and verify</strong> → main heading and both sidebar labels contain the emoji.</li>
+      </ol>
+      <pre><code>node scripts/skool-emoji.mjs --timing=out/skool-emoji-docker.json
+# TITLE_UPDATED=true
+# TIMING totalMs=6143 connectMs=612</code></pre>
+    </section>
+
+    <section>
+      <h2>🧪 Other things it can automate</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="emoji">📝</span>
+          <h3>Edit content</h3>
+          <p class="muted">Rename lessons, update fields, fill forms — like the Skool title edit.</p>
+        </div>
+        <div class="card">
+          <span class="emoji">🔍</span>
+          <h3>Inspect pages</h3>
+          <p class="muted">Snapshots, network logs, console checks, screenshots for visual QA.</p>
+        </div>
+        <div class="card">
+          <span class="emoji">🤖</span>
+          <h3>Drive from AI</h3>
+          <p class="muted">Kilo calls the same tools through the registered Docker MCP server.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="explore">
+      <h2>🔗 Related pages</h2>
+      <div class="explore-grid">
+        <a href="index.html">🏠 Home <small>Back to overview</small></a>
+        <a href="how-it-works.html">⚙️ How it works <small>Architecture behind the result</small></a>
+        <a href="why-use-it.html">💡 Why use it <small>Why this setup is useful</small></a>
+        <a href="install-trigger.html">🚀 Install &amp; Trigger <small>Run the same task</small></a>
+        <a href="performance.html">⏱️ Performance <small>Step-level timings</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <span>🎯 What it does · <a href="index.html">🏠 Home</a></span>
+      <span><a href="how-it-works.html">⚙️ How it works</a> · <a href="why-use-it.html">💡 Why use it</a> · <a href="performance.html">⏱️ Performance</a></span>
+    </div>
+  </footer>
+</body>
+</html>

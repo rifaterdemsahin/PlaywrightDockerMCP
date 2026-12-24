@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⏱️ Performance — Playwright Docker MCP</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="index.html">🎭 <span>Playwright</span> Docker MCP</a>
+      <nav class="main" aria-label="Main navigation">
+        <a href="index.html">🏠 Home</a>
+        <a href="how-it-works.html">⚙️ How it works</a>
+        <a href="what-it-does.html">🎯 What it does</a>
+        <a href="why-use-it.html">💡 Why use it</a>
+        <a href="install-trigger.html">🚀 Install &amp; Trigger</a>
+        <a href="performance.html" aria-current="page">⏱️ Performance</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">⏱️ Measured on 2026-12-24</span>
+      <h1>Performance report</h1>
+      <p class="lead">
+        macOS (Apple Silicon), Docker Desktop 29.10.2, Node v26.10.0, npm 11.19.1.
+        All figures are wall-clock measurements from the actual run.
+      </p>
+    </section>
+
+    <section>
+      <h2>📊 Headline numbers</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="emoji">📦</span>
+          <h3>1.70 s</h3>
+          <p class="muted">npm install — 98 packages</p>
+        </div>
+        <div class="card">
+          <span class="emoji">💻</span>
+          <h3>18.77 s</h3>
+          <p class="muted">CLI Chromium download (102.6 MiB)</p>
+        </div>
+        <div class="card">
+          <span class="emoji">🐳</span>
+          <h3>54.61 s</h3>
+          <p class="muted">Cold Docker image build (3.32 GB image)</p>
+        </div>
+        <div class="card">
+          <span class="emoji">🎯</span>
+          <h3>6.14 s</h3>
+          <p class="muted">Full Skool emoji task via Docker MCP</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>🧾 Install timings</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Stage</th><th>Command</th><th>Time</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>CLI npm install</td><td><code>npm install</code></td><td><strong>1.70 s</strong></td><td>98 packages, MCP server + SDK</td></tr>
+            <tr><td>CLI Chromium</td><td><code>npx playwright install chromium</code></td><td><strong>18.77 s</strong></td><td>102.6 MiB, headless shell v1259</td></tr>
+            <tr><td>Docker build</td><td><code>docker build -t playwright-docker-mcp:local .</code></td><td><strong>54.61 s</strong></td><td>base image + npm ci + 128.2 MiB Chromium + layer export 1.7 s</td></tr>
+            <tr><td>Docker image size</td><td><code>docker image ls</code></td><td><strong>3.32 GB</strong></td><td>Playwright noble base + browser</td></tr>
+            <tr><td>Auth export</td><td><code>python3 scripts/export-skool-state.py</code></td><td><strong>0.115 s</strong></td><td>15 cookies including <code>auth_token</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">
+        The CLI browser download and Docker build ran in parallel, so setup wall time was
+        driven by the 54.6 s build. Sequential worst case: 75.20 s.
+      </p>
+    </section>
+
+    <section>
+      <h2>⚡ Transport comparison</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Transport</th><th>Connect</th><th>Navigate</th><th>Snapshot</th><th>Total (2 calls)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>🐳 Docker MCP</td><td>669 ms</td><td>1,689 ms</td><td>26 ms</td><td><strong>2,570 ms</strong></td></tr>
+            <tr><td>💻 CLI MCP</td><td>197 ms</td><td>1,786 ms</td><td>12 ms</td><td><strong>2,194 ms</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">
+        Docker adds ~0.4–0.5 s per session for container startup; tool execution is equivalent.
+      </p>
+    </section>
+
+    <section>
+      <h2>🎯 Skool emoji task — step breakdown</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>MCP tool call</th><th>Time</th><th>Result</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0</td><td>MCP connect (compose start + initialize)</td><td>612 ms</td><td>session ready</td></tr>
+            <tr><td>1</td><td><code>browser_navigate</code> → lesson page</td><td>1,459 ms</td><td>logged-in page loaded</td></tr>
+            <tr><td>2</td><td><code>browser_click</code> → lesson options</td><td>1,139 ms</td><td>editor opened</td></tr>
+            <tr><td>3</td><td><code>browser_type</code> → fill title with emoji</td><td>20 ms</td><td>SAVE enabled</td></tr>
+            <tr><td>4</td><td><code>browser_click</code> → SAVE</td><td>1,149 ms</td><td>title persisted</td></tr>
+            <tr><td>5</td><td><code>browser_navigate</code> → reload</td><td>599 ms</td><td>cached reload</td></tr>
+            <tr><td>6</td><td><code>browser_evaluate</code> → verify</td><td>1,010 ms</td><td><code>🧩 How to use Browser MCP</code> confirmed</td></tr>
+            <tr><td></td><td><strong>Total wall time</strong></td><td><strong>6,143 ms</strong></td><td><strong>TITLE_UPDATED=true</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>Container start + handshake: 612 ms (10.0%)</li>
+        <li>Page loads (2 navigations): 2,058 ms (33.5%)</li>
+        <li>UI interactions: 2,308 ms (37.6%)</li>
+        <li>Verification: 1,010 ms (16.4%)</li>
+        <li>Teardown / overhead: 155 ms (2.5%)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>🕒 End-to-end wall clock (my execution)</h2>
+      <ul class="timeline">
+        <li><span class="dot">⏱️</span><strong>~45–60 s</strong> — environment inspection + Docker Desktop start</li>
+        <li><span class="dot">⏱️</span><strong>~57 s</strong> — CLI install + Docker build (parallel) + auth export</li>
+        <li><span class="dot">⏱️</span><strong>~3 min</strong> — exploration and fixes (<code>--browser chromium</code>, <code>--isolated</code>, compose schema)</li>
+        <li><span class="dot">⏱️</span><strong>6.14 s</strong> — final scripted Skool emoji task</li>
+        <li><span class="dot">✅</span><strong>~4.3 min</strong> — total from session start to verified title change</li>
+        <li><span class="dot">⚡</span><strong>4–6 s</strong> — fresh scripted path with the image already built</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>🚀 Optimization ideas</h2>
+      <div class="grid">
+        <div class="card"><h3>🔌 Persistent server</h3><p class="muted">Run the container as a long-lived bound server and attach over CDP to save per-run startup.</p></div>
+        <div class="card"><h3>🧺 Combine verify</h3><p class="muted">Avoid the extra reload when verification can happen in the save response.</p></div>
+        <div class="card"><h3>🖼️ Pre-built image</h3><p class="muted">Cache the image in CI so warm runs skip the 54.6 s cold build.</p></div>
+        <div class="card"><h3>💻 CLI for iteration</h3><p class="muted">Use CLI transport during development (0.2 s connect), Docker for Kilo/CI.</p></div>
+      </div>
+    </section>
+
+    <section class="explore">
+      <h2>🔗 Related pages</h2>
+      <div class="explore-grid">
+        <a href="index.html">🏠 Home <small>Back to overview</small></a>
+        <a href="how-it-works.html">⚙️ How it works <small>Architecture</small></a>
+        <a href="what-it-does.html">🎯 What it does <small>The Skool result</small></a>
+        <a href="why-use-it.html">💡 Why use it <small>Benefits</small></a>
+        <a href="install-trigger.html">🚀 Install &amp; Trigger <small>Setup commands</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <span>⏱️ Performance · <a href="index.html">🏠 Home</a></span>
+      <span><a href="install-trigger.html">🚀 Install &amp; Trigger</a> · <a href="docs/PERFORMANCE.md">📄 Raw doc</a></span>
+    </div>
+  </footer>
+</body>
+</html>

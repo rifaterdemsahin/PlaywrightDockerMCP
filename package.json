@@ -1,0 +1,18 @@
+{
+  "name": "playwright-docker-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "state:export": "python3 scripts/export-skool-state.py",
+    "mcp:docker": "docker compose run --rm -T playwright-mcp",
+    "mcp:cli": "playwright-mcp --browser chromium --isolated --headless --no-sandbox --storage-state .secrets/skool-state.json",
+    "run:docker": "node scripts/mcp-run.mjs",
+    "run:cli": "node scripts/mcp-run.mjs --cli",
+    "skool:emoji": "node scripts/skool-emoji.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "@playwright/mcp": "0.0.88"
+  }
+}

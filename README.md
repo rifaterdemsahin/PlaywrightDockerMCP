@@ -1,4 +1,27 @@
-# PlaywrightDockerMCP
+# 🎭 Playwright Docker MCP
+
+Playwright MCP (`@playwright/mcp`) running in Docker and on the CLI, with a real Skool session exported from Chrome into a Playwright storage state.
+
+## 🚀 Quick start
+
+```bash
+npm install
+npx playwright install chromium
+python3 scripts/export-skool-state.py
+docker build -t playwright-docker-mcp:local .
+node scripts/skool-emoji.mjs --timing=out/skool-emoji-docker.json
+```
+
+## 📚 Documentation
+
+- 🌐 [Project site](index.html)
+- 🚀 [Install & Trigger guide](docs/INSTALL_TRIGGER.md)
+- ⏱️ [Performance report](docs/PERFORMANCE.md)
+- ⚙️ [How it works](how-it-works.html)
+- 🎯 [What it does](what-it-does.html)
+- 💡 [Why use it](why-use-it.html)
+
+## 🧠 DeepSeek + Playwright vs Browser MCP
 
 **DeepSeek with Playwright (or Playwright MCP / CLI)** will be noticeably more consistent than **Browser MCP** for the kind of Skool lesson-editing task you showed earlier.
 
