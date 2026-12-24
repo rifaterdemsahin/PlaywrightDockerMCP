@@ -14,12 +14,17 @@ node scripts/skool-emoji.mjs --timing=out/skool-emoji-docker.json
 
 ## 📚 Documentation
 
+- 🌍 **Live site (Fly.io):** [playwright-docker-mcp.fly.dev](https://playwright-docker-mcp.fly.dev/)
+- 🕒 [Session timing page (live)](https://playwright-docker-mcp.fly.dev/session-timing.html)
 - 🌐 [Project site](index.html)
 - 🚀 [Install & Trigger guide](docs/INSTALL_TRIGGER.md)
 - ⏱️ [Performance report](docs/PERFORMANCE.md)
+- 🕒 [Session timing report (17m 46s)](docs/SESSION_TIMING.md)
 - ⚙️ [How it works](how-it-works.html)
 - 🎯 [What it does](what-it-does.html)
 - 💡 [Why use it](why-use-it.html)
+- 🕒 [Session timing page](session-timing.html) · [markdown](docs/SESSION_TIMING.md)
+- 📝 [Add Skool assignment skill](.kilo/skill/add-skool-assignment/SKILL.md)
 
 ## 🧠 DeepSeek + Playwright vs Browser MCP
 

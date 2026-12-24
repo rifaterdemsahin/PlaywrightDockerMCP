@@ -17,6 +17,7 @@
         <a href="why-use-it.html">💡 Why use it</a>
         <a href="install-trigger.html">🚀 Install &amp; Trigger</a>
         <a href="performance.html" aria-current="page">⏱️ Performance</a>
+        <a href="session-timing.html">🕒 Session timing</a>
       </nav>
     </div>
   </header>
@@ -126,6 +127,31 @@
     </section>
 
     <section>
+      <h2>📝 Second test — assignment section (Docker MCP)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Metric</th><th>Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>First attempt (failed: SAVE selector mismatch)</td><td>15,888 ms</td></tr>
+            <tr><td>Successful run total wall time</td><td><strong>18,973 ms (18.97 s)</strong></td></tr>
+            <tr><td>Connect (compose start + MCP initialize)</td><td>572 ms</td></tr>
+            <tr><td>Tool calls</td><td>23</td></tr>
+            <tr><td>Sum of tool call times</td><td>18,243 ms</td></tr>
+            <tr><td>Verification</td><td><code>ASSIGNMENT_ADDED=true</code> after reload</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">
+        The assignment adds an H3 <strong>📝 Assignment</strong>, intro, 4 numbered steps,
+        and a deliverable line at the bottom of the 🎯 Playwright MCP Setup &amp; Workflow Guide
+        lesson. Real keyboard input (<code>slowly: true</code>) is required for Tiptap/ProseMirror
+        to register changes, which accounts for the longer 19 s run.
+      </p>
+    </section>
+
+    <section>
       <h2>🕒 End-to-end wall clock (my execution)</h2>
       <ul class="timeline">
         <li><span class="dot">⏱️</span><strong>~45–60 s</strong> — environment inspection + Docker Desktop start</li>
@@ -155,6 +181,7 @@
         <a href="what-it-does.html">🎯 What it does <small>The Skool result</small></a>
         <a href="why-use-it.html">💡 Why use it <small>Benefits</small></a>
         <a href="install-trigger.html">🚀 Install &amp; Trigger <small>Setup commands</small></a>
+        <a href="session-timing.html">🕒 Session timing <small>17m 46s breakdown</small></a>
       </div>
     </section>
   </main>

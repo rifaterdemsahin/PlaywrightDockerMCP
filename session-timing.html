@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🕒 Session Timing — Playwright Docker MCP</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="index.html">🎭 <span>Playwright</span> Docker MCP</a>
+      <nav class="main" aria-label="Main navigation">
+        <a href="index.html">🏠 Home</a>
+        <a href="how-it-works.html">⚙️ How it works</a>
+        <a href="what-it-does.html">🎯 What it does</a>
+        <a href="why-use-it.html">💡 Why use it</a>
+        <a href="install-trigger.html">🚀 Install &amp; Trigger</a>
+        <a href="performance.html">⏱️ Performance</a>
+        <a href="session-timing.html" aria-current="page">🕒 Session timing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">🕒 Full session wall clock</span>
+      <h1>17 min 46 s — where the time went</h1>
+      <p class="lead">
+        The UI timer showed <strong>17 minutes 46 seconds (1,066 s)</strong> for the first
+        session. This page explains the full wall clock, separate from the
+        <a href="performance.html">⏱️ core performance report</a> where the final browser
+        task itself took only <strong>6.14 s</strong>.
+      </p>
+      <div>
+        <span class="pill ok">👀 Observed: 17m 46s = 1,066 s</span>
+        <span class="pill">🤖 Skool title automation: 6.14 s (0.6%)</span>
+        <span class="pill warn">🧠 Setup + debug + docs + git: 1,059.9 s (99.4%)</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>🧭 Reconstructed timeline (UTC, 2026-12-24)</h2>
+      <p class="muted">
+        Times marked ⏱️ are exact from <code>out/*.json</code> timestamps, <code>stat</code>,
+        and <code>git reflog</code>. The start bound is inferred from the 17m46s timer and the
+        last artifact timestamp (rebase finished 16:46:38, push completed right after).
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Phase</th><th>Window (UTC)</th><th>Duration</th><th>Share</th><th>What happened</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>🔍 1. Recon, planning, Docker start, auth research</td>
+              <td>~16:29:04 → 16:39:27</td>
+              <td><strong>10m 23s (623 s)</strong></td>
+              <td>58.4%</td>
+              <td>Docker daemon was not running; read <code>plan.md</code>, checked Node/Docker/Chrome versions, inspected 11 Chrome profiles, confirmed the <code>Default</code> profile had a Skool <code>auth_token</code>, tested Keychain + AES-CBC v10 cookie decryption, drafted project files. Remote <code>README</code> commit <code>726b69f</code> landed at 16:32:42.</td>
+            </tr>
+            <tr>
+              <td>📦 2. Installs + Docker build</td>
+              <td>16:39:27 → 16:40:33</td>
+              <td><strong>1m 06s (66 s)</strong></td>
+              <td>6.2%</td>
+              <td><code>npm install</code> 1.70 s; cookie export 0.115 s; CLI Chromium 18.77 s and Docker build 54.61 s (128.2 MiB Chromium) ran in parallel. ⏱️ npm ended 16:39:29, build ended 16:40:33.</td>
+            </tr>
+            <tr>
+              <td>🧪 3. First MCP bring-up + fixes</td>
+              <td>16:40:33 → 16:41:05</td>
+              <td><strong>32 s</strong></td>
+              <td>3.0%</td>
+              <td>Compose schema error (<code>build.image</code> not allowed) fixed; first container run failed with <code>Chromium distribution 'chrome' is not found</code>; added <code>--browser chromium</code>; verified example.com navigation. ⏱️ <code>out/nav-docker.json</code> 16:40:57.</td>
+            </tr>
+            <tr>
+              <td>🔐 4. Skool auth-state debugging</td>
+              <td>16:41:05 → 16:42:18</td>
+              <td><strong>1m 13s (73 s)</strong></td>
+              <td>6.8%</td>
+              <td>First Skool page rendered logged out. Discovered <code>--storage-state</code> is only honored with <code>--isolated</code>; verified auth markers in SSR HTML with <code>curl</code>; re-ran with both flags → logged in as Rifat Erdem Sahin. ⏱️ <code>out/skool-auth-nav.json</code> 16:42:18.</td>
+            </tr>
+            <tr>
+              <td>🎯 5. DOM recon + live Skool task</td>
+              <td>16:42:18 → 16:43:52</td>
+              <td><strong>1m 34s (94 s)</strong></td>
+              <td>8.8%</td>
+              <td>Inspected title DOM, found options button, confirmed <code>input[placeholder="Title"]</code> and SAVE. Ran <code>scripts/skool-emoji.mjs</code>: <strong>6.14 s</strong>, 6 tool calls, <code>TITLE_UPDATED=true</code>. Final run 16:43:52.</td>
+            </tr>
+            <tr>
+              <td>📝 6. Documentation + website</td>
+              <td>16:43:52 → 16:46:17</td>
+              <td><strong>2m 25s (145 s)</strong></td>
+              <td>13.6%</td>
+              <td>Measured CLI timing (⏱️ 16:44:07), wrote <code>docs/INSTALL_TRIGGER.md</code>, <code>docs/PERFORMANCE.md</code>, six HTML pages + <code>assets/style.css</code>, updated README, link check, script cleanup, final smoke test (⏱️ 16:46:17).</td>
+            </tr>
+            <tr>
+              <td>🔀 7. Commit, push, rebase</td>
+              <td>16:46:17 → ~16:46:45</td>
+              <td><strong>~33 s</strong></td>
+              <td>3.1%</td>
+              <td>Commit <code>5172218</code> at 16:46:21. First push rejected because remote had <code>726b69f</code>. Fetched, rebased, resolved README conflict, pushed <code>df82174</code> at 16:46:38.</td>
+            </tr>
+            <tr>
+              <td><strong>Total</strong></td>
+              <td></td>
+              <td><strong>1,066 s = 17m 46s</strong></td>
+              <td>100%</td>
+              <td><strong>Browser task was 6.14 s of 1,066 s.</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>⏱️ Where the machine was actually working</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Activity</th><th>Measured</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Docker cold build (incl. Chromium)</td><td>54.61 s</td><td>biggest single machine task</td></tr>
+            <tr><td>All recorded MCP sessions (17 timing files, 38 tool calls)</td><td>53.25 s</td><td>connect times sum 10.45 s</td></tr>
+            <tr><td>Final Skool emoji task</td><td>6.14 s</td><td>6 calls; connect 612 ms</td></tr>
+            <tr><td>CLI Chromium install</td><td>18.77 s</td><td>parallel with Docker build</td></tr>
+            <tr><td>npm install</td><td>1.70 s</td><td>98 packages</td></tr>
+            <tr><td>Cookie export</td><td>0.115 s</td><td>15 cookies</td></tr>
+            <tr><td>CLI timing run on Skool</td><td>2.19 s</td><td>comparison run</td></tr>
+            <tr><td>Final CLI smoke test</td><td>1.16 s</td><td>example.com</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">
+        Adding every measured command, browser session, and install gives roughly 2 minutes
+        of machine/browser work. The remaining ~15 minutes was agent-side thinking, reading
+        tool output, writing docs/site, debugging iterations, and waiting on Docker daemon startup.
+      </p>
+    </section>
+
+    <section>
+      <h2>🤔 Why it took 17m 46s (and not 6 s)</h2>
+      <div class="cards">
+        <div class="card"><span class="emoji">🧠</span><h3>The 6.14 s is only the final execution</h3><p class="muted">The timer covers the whole session: understanding, exploring, installing, debugging, documenting, and shipping. The browser task was the last 0.6%.</p></div>
+        <div class="card"><span class="emoji">🐳</span><h3>Docker Desktop was not running</h3><p class="muted">Launching the daemon and waiting for it to accept connections added startup time before any build could begin.</p></div>
+        <div class="card"><span class="emoji">🔧</span><h3>Three first-time integration bugs</h3><p class="muted">Compose rejected <code>build.image</code>; MCP defaulted to the Chrome channel; <code>--storage-state</code> was ignored without <code>--isolated</code>. Each fix required a fresh container round-trip.</p></div>
+        <div class="card"><span class="emoji">🔐</span><h3>Auth required research</h3><p class="muted">Skool login lives in Chrome's encrypted <code>v10</code> cookie. Needed profile discovery, Keychain-backed decryption, storage state export, and SSR login verification.</p></div>
+        <div class="card"><span class="emoji">🔎</span><h3>Selectors were discovered empirically</h3><p class="muted">Skool uses generated CSS classes. Several short MCP sessions (navigate → inspect DOM → snapshot → test click) preceded the final unattended flow.</p></div>
+        <div class="card"><span class="emoji">📝</span><h3>A large deliverable followed the task</h3><p class="muted">Two markdown docs, six linked HTML pages, shared CSS, README updates, and link validation took ~2.4 minutes.</p></div>
+        <div class="card"><span class="emoji">🔀</span><h3>Git needed a rebase</h3><p class="muted">The remote README changed mid-session; the first push was rejected and required fetch → rebase → conflict resolution → push.</p></div>
+        <div class="card"><span class="emoji">🤖</span><h3>Agent latency compounds</h3><p class="muted">Every model turn reasoning over tool output takes seconds; serial exploration across ~17 MCP containers plus writing files adds up.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>⚡ What would cut it down next time</h2>
+      <ul>
+        <li>Pre-start Docker Desktop, or keep it running.</li>
+        <li>Pre-export <code>.secrets/skool-state.json</code> with <code>npm run state:export</code>.</li>
+        <li>Reuse the documented flags and selectors — no rediscovery needed.</li>
+        <li>Run <code>node scripts/skool-emoji.mjs</code> directly once the image exists: <strong>~6 s</strong>.</li>
+        <li>Commit feature code first; do docs/site in a separate follow-up turn when measuring automation speed.</li>
+        <li>Use the CLI transport for exploration (0.2 s connect) and Docker for final/Kilo runs.</li>
+      </ul>
+    </section>
+
+    <section class="explore">
+      <h2>🔗 Related pages</h2>
+      <div class="explore-grid">
+        <a href="index.html">🏠 Home <small>Back to overview</small></a>
+        <a href="how-it-works.html">⚙️ How it works <small>Architecture</small></a>
+        <a href="what-it-does.html">🎯 What it does <small>The Skool result</small></a>
+        <a href="why-use-it.html">💡 Why use it <small>Benefits</small></a>
+        <a href="install-trigger.html">🚀 Install &amp; Trigger <small>Setup commands</small></a>
+        <a href="performance.html">⏱️ Performance <small>Core timings</small></a>
+        <a href="docs/SESSION_TIMING.md">📄 Raw markdown <small>docs/SESSION_TIMING.md</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <span>🕒 Session timing · <a href="index.html">🏠 Home</a></span>
+      <span><a href="performance.html">⏱️ Performance</a> · <a href="docs/SESSION_TIMING.md">📄 Raw doc</a></span>
+    </div>
+  </footer>
+</body>
+</html>

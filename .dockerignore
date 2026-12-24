@@ -1,0 +1,8 @@
+node_modules
+.git
+out
+.secrets
+.playwright-mcp
+linkedin-inbox
+*.log
+.DS_Store

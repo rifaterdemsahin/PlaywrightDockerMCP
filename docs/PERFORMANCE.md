@@ -89,8 +89,35 @@ The three UI-action calls each pay Playwright's actionability wait (~1.1 s) whil
 
 ---
 
+## 8. 📝 Second test — add assignment section (Docker MCP)
+
+Target: `https://www.skool.com/delivery-pilot-8938/classroom/2ed69230?md=cefcf23179cb430289578d0fdf8d000d` (the 🎯 Playwright MCP Setup & Workflow Guide lesson).
+
+Command: `node scripts/skool-assignment.mjs --timing=out/skool-assignment-docker.json`
+
+| Metric | Value |
+|---|---:|
+| First attempt (failed: `button:text-is("SAVE")` did not match) | 15,888 ms |
+| Successful run total wall time | **18,973 ms (18.97 s)** |
+| Connect (compose start + MCP initialize) | 572 ms |
+| Tool calls | 23 |
+| Sum of tool call times | 18,243 ms |
+| Verification | `ASSIGNMENT_ADDED=true` after reload |
+
+The assignment section appended at the bottom of the lesson:
+
+- H3 heading: `📝 Assignment`
+- Intro paragraph: `Complete this hands-on task to prove your Playwright MCP setup works end to end:`
+- Numbered list (4 items): export session, run `skool-emoji.mjs`, verify emoji after reload, post result + timing
+- Closing paragraph: `Deliverable: a passing run with TITLE_UPDATED=true and the timing in milliseconds.`
+
+Why it is longer than the emoji task: the editor requires real keyboard input (`browser_type` with `slowly: true`) for 11 separate typing/press steps so Tiptap/ProseMirror state updates; each call pays actionability overhead (~0.5–1.0 s). See the reusable skill at `.kilo/skill/add-skool-assignment/SKILL.md`.
+
+---
+
 ## 7. 🔗 Related docs
 
+- 🕒 [Full session timing report — 17m 46s](./SESSION_TIMING.md)
 - 🚀 [Install & Trigger process](./INSTALL_TRIGGER.md)
 - 🏠 [Project home](../index.html)
 - ⚙️ [How it works](../how-it-works.html)
