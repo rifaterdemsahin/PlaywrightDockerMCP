@@ -16,6 +16,7 @@
     today: "Today",
     yesterday: "Yesterday",
     month: "This month",
+    last10: "Last 10 min",
     all: "All time",
   };
 
@@ -69,21 +70,25 @@
     return (n < 10 ? "0" : "") + n;
   }
 
-  function localISO(d) {
-    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  function utcISO(d) {
+    return d.toISOString().slice(0, 10);
   }
 
   function inRange(row, range) {
     if (range === "all") return true;
-    var date = row.getAttribute("data-date") || "";
+    var iso = row.getAttribute("data-date") || "";
     var now = new Date();
-    if (range === "today") return date === localISO(now);
-    if (range === "yesterday") {
-      var y = new Date(now);
-      y.setDate(now.getDate() - 1);
-      return date === localISO(y);
+    if (range === "last10") {
+      var ts = Date.parse(iso);
+      if (isNaN(ts)) return false;
+      return ts >= now.getTime() - 10 * 60 * 1000;
     }
-    if (range === "month") return date.slice(0, 7) === localISO(now).slice(0, 7);
+    if (range === "today") return iso.slice(0, 10) === utcISO(now);
+    if (range === "yesterday") {
+      var y = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+      return iso.slice(0, 10) === utcISO(y);
+    }
+    if (range === "month") return iso.slice(0, 7) === utcISO(now).slice(0, 7);
     return true;
   }
 

@@ -27,7 +27,7 @@
 
   <main class="wrap">
     <section class="hero">
-      <span class="eyebrow">📊 Session report · 24 Dec 2026 · 19:33–21:16 UTC</span>
+      <span class="eyebrow">📊 Session report · 24 Dec 2026 · 19:33–21:41 UTC</span>
       <h1>What got done, how long it took &amp; how many tokens it used</h1>
       <p class="lead">
         One page summary of the work completed in this session: Skool lesson updates,
@@ -36,10 +36,10 @@
         Kilo session telemetry (<code>~/.local/share/kilo/kilo.db</code>) and rounded.
       </p>
       <div>
-        <span class="pill ok">🕒 Wall clock: ~103 min</span>
-        <span class="pill ok">⚡ Active agent time: ~56 min</span>
-        <span class="pill">🧮 ~24.4M tokens processed</span>
-        <span class="pill">💵 $0.1575 (~16¢)</span>
+        <span class="pill ok">🕒 Wall clock: ~127 min</span>
+        <span class="pill ok">⚡ Active agent time: ~61 min</span>
+        <span class="pill">🧮 ~27.6M tokens processed</span>
+        <span class="pill">💵 $0.1944 (~19¢)</span>
       </div>
     </section>
 
@@ -48,27 +48,27 @@
       <div class="cards">
         <div class="card">
           <span class="emoji">📥</span>
-          <h3><span data-total="input">573,308</span> input tokens</h3>
+          <h3><span data-total="input">798,263</span> input tokens</h3>
           <p class="muted">Fresh prompt tokens sent to the model (excluding cache reads).</p>
         </div>
         <div class="card">
           <span class="emoji">🧠</span>
-          <h3><span data-total="cache">23,686,144</span> cache reads</h3>
+          <h3><span data-total="cache">26,655,488</span> cache reads</h3>
           <p class="muted">Repeated conversation context served from cache — the bulk of processed tokens.</p>
         </div>
         <div class="card">
           <span class="emoji">✍️</span>
-          <h3><span data-total="generated">107,724</span> generated tokens</h3>
-          <p class="muted"><span data-total="output">64,646</span> output + <span data-total="reasoning">43,078</span> reasoning tokens.</p>
+          <h3><span data-total="generated">128,554</span> generated tokens</h3>
+          <p class="muted"><span data-total="output">78,645</span> output + <span data-total="reasoning">49,909</span> reasoning tokens.</p>
         </div>
         <div class="card">
           <span class="emoji">🧮</span>
-          <h3>~<span data-total="processed">24,367,176</span> tokens total</h3>
+          <h3>~<span data-total="processed">27,582,305</span> tokens total</h3>
           <p class="muted">Input + cache reads + output + reasoning processed (<span id="stats-range-label">All time</span>).</p>
         </div>
       </div>
       <p class="muted">
-        Totals captured at <strong>21:15:59 UTC</strong> at the end of task 12; task 13 (sorting + paging,
+        Totals captured at <strong>21:38:27 UTC</strong> after task 14; task 15 (time in date + Last 10 min filter,
         this update) is still running and is not included in the totals row.
         Cost is the model-spend estimate reported by Kilo for
         <code>deepseek-ai/DeepSeek-V4.1-Flash-1214</code> (DeepInfra).
@@ -90,6 +90,7 @@
           <button type="button" class="btn range-btn" data-range="today" aria-pressed="false">📅 Today</button>
           <button type="button" class="btn range-btn" data-range="yesterday" aria-pressed="false">⏪ Yesterday</button>
           <button type="button" class="btn range-btn" data-range="month" aria-pressed="false">🗓️ This month</button>
+          <button type="button" class="btn range-btn" data-range="last10" aria-pressed="false">⏳ Last 10 min</button>
           <button type="button" class="btn range-btn" data-range="all" aria-pressed="true">♾️ All time</button>
         </div>
         <div class="pager" aria-label="Task table pagination">
@@ -104,7 +105,7 @@
           <thead>
             <tr>
               <th data-col="0" aria-sort="ascending"><button type="button" class="sort-btn" data-key="num" data-type="number">#</button></th>
-              <th data-col="1"><button type="button" class="sort-btn" data-key="date" data-type="text">📅 Date</button></th>
+              <th data-col="1"><button type="button" class="sort-btn" data-key="date" data-type="text">📅 Date &amp; time</button></th>
               <th data-col="2"><button type="button" class="sort-btn" data-key="task" data-type="text">Task</button></th>
               <th data-col="3"><button type="button" class="sort-btn" data-key="time" data-type="number">⏱️ Active time</button></th>
               <th data-col="4"><button type="button" class="sort-btn" data-key="input" data-type="number">📥 Input</button></th>
@@ -116,9 +117,9 @@
             </tr>
           </thead>
           <tbody>
-            <tr data-date="2026-12-24">
+            <tr data-date="2026-12-24T19:33:35Z">
               <td data-sort="1">1</td>
-              <td data-sort="2026-12-24">24 Dec 2026</td>
+              <td data-sort="2026-12-24T19:33:35Z">24 Dec 2026 · 19:33 UTC</td>
               <td>🎭 Set terminal title to <code>🎭 Playwright</code> (iTerm2 AppleScript + tty probing)</td>
               <td data-sort="23">23s</td>
               <td data-sort="40548">40,548</td>
@@ -128,9 +129,9 @@
               <td data-sort="0.0059">$0.0059</td>
               <td>iTerm2 tab renamed</td>
             </tr>
-            <tr data-date="2026-12-24">
+            <tr data-date="2026-12-24T19:38:11Z">
               <td data-sort="2">2</td>
-              <td data-sort="2026-12-24">24 Dec 2026</td>
+              <td data-sort="2026-12-24T19:38:11Z">24 Dec 2026 · 19:38 UTC</td>
               <td>📝 Update Skool lesson assignment step to post in the <strong>community tab</strong> using the <strong>assignment hub</strong> guidelines</td>
               <td data-sort="90">1m 30s</td>
               <td data-sort="17146">17,146</td>
@@ -140,9 +141,9 @@
               <td data-sort="0.0046">$0.0046</td>
               <td><code>cbb9b47</code> pushed</td>
             </tr>
-            <tr data-date="2026-12-24">
+            <tr data-date="2026-12-24T19:40:56Z">
               <td data-sort="3">3</td>
-              <td data-sort="2026-12-24">24 Dec 2026</td>
+              <td data-sort="2026-12-24T19:40:56Z">24 Dec 2026 · 19:40 UTC</td>
               <td>✅ Re-verify the live lesson update on a fresh load</td>
               <td data-sort="6">6s</td>
               <td data-sort="19280">19,280</td>
@@ -152,9 +153,9 @@
               <td data-sort="0.0023">$0.0023</td>
               <td>Verified</td>
             </tr>
-            <tr data-date="2026-12-24">
+            <tr data-date="2026-12-24T19:44:22Z">
               <td data-sort="4">4</td>
-              <td data-sort="2026-12-24">24 Dec 2026</td>
+              <td data-sort="2026-12-24T19:44:22Z">24 Dec 2026 · 19:44 UTC</td>
               <td>🛠️ Reformat lesson into Skool-friendly emoji content (stray fences, empty paragraphs, images preserved) + add <code>fix-skool-lesson</code> skill</td>
               <td data-sort="329">5m 29s</td>
               <td data-sort="24847">24,847</td>
@@ -164,9 +165,9 @@
               <td data-sort="0.0088">$0.0088</td>
               <td><code>2a4fd52</code> pushed</td>
             </tr>
-            <tr data-date="2026-12-24">
+            <tr data-date="2026-12-24T19:52:52Z">
               <td data-sort="5">5</td>
-              <td data-sort="2026-12-24">24 Dec 2026</td>
+              <td data-sort="2026-12-24T19:52:52Z">24 Dec 2026 · 19:52 UTC</td>
               <td>🎥 Add related YouTube video at top of lesson, create <code>skills.html</code>, add <code>manage-skool-lessons</code> skill, nav links across site</td>
               <td data-sort="1020">17m 00s</td>
               <td data-sort="54895">54,895</td>
@@ -176,9 +177,9 @@
               <td data-sort="0.0274">$0.0274</td>
               <td><code>e0b81de</code> pushed</td>
             </tr>
-            <tr data-date="2026-12-24">
+            <tr data-date="2026-12-24T20:11:33Z">
               <td data-sort="6">6</td>
-              <td data-sort="2026-12-24">24 Dec 2026</td>
+              <td data-sort="2026-12-24T20:11:33Z">24 Dec 2026 · 20:11 UTC</td>
               <td>🪟 Skills on home page + deploy-time footer + modal popup with markdown preview &amp; download; deploy to Fly</td>
               <td data-sort="183">3m 03s</td>
               <td data-sort="68239">68,239</td>
@@ -188,9 +189,9 @@
               <td data-sort="0.0178">$0.0178</td>
               <td><code>4b5d948</code> pushed &amp; deployed</td>
             </tr>
-            <tr data-date="2026-12-24">
+            <tr data-date="2026-12-24T20:18:01Z">
               <td data-sort="7">7</td>
-              <td data-sort="2026-12-24">24 Dec 2026</td>
+              <td data-sort="2026-12-24T20:18:01Z">24 Dec 2026 · 20:18 UTC</td>
               <td>🚀 Re-deploy + live modal/download verification</td>
               <td data-sort="82">1m 22s</td>
               <td data-sort="25085">25,085</td>
@@ -200,9 +201,9 @@
               <td data-sort="0.0048">$0.0048</td>
               <td>Verified live</td>
             </tr>
-            <tr data-date="2026-12-24">
+            <tr data-date="2026-12-24T20:20:19Z">
               <td data-sort="8">8</td>
-              <td data-sort="2026-12-24">24 Dec 2026</td>
+              <td data-sort="2026-12-24T20:20:19Z">24 Dec 2026 · 20:20 UTC</td>
               <td>👋 Add <code>community-introduction</code> skill (Delivery Pilot welcome template + Start Here links + intro video), card on skills/home, deploy</td>
               <td data-sort="84">1m 24s</td>
               <td data-sort="3869">3,869</td>
@@ -212,9 +213,9 @@
               <td data-sort="0.0042">$0.0042</td>
               <td><code>c3de818</code> pushed &amp; deployed</td>
             </tr>
-            <tr data-date="2026-12-24">
+            <tr data-date="2026-12-24T20:34:25Z">
               <td data-sort="9">9</td>
-              <td data-sort="2026-12-24">24 Dec 2026</td>
+              <td data-sort="2026-12-24T20:34:25Z">24 Dec 2026 · 20:34 UTC</td>
               <td>🖼️ Add <code>place-lesson-image</code> skill + <code>skool-add-image.mjs</code>; place <code>01_m2-v1-bot-architecture-guardrails.png</code> with caption in lesson 1.1; deploy</td>
               <td data-sort="770">12m 50s</td>
               <td data-sort="48814">48,814</td>
@@ -224,9 +225,9 @@
               <td data-sort="0.0274">$0.0274</td>
               <td><code>87927e9</code> pushed &amp; deployed</td>
             </tr>
-            <tr data-date="2026-12-24">
+            <tr data-date="2026-12-24T21:01:01Z">
               <td data-sort="10">10</td>
-              <td data-sort="2026-12-24">24 Dec 2026</td>
+              <td data-sort="2026-12-24T21:01:01Z">24 Dec 2026 · 21:01 UTC</td>
               <td>🗓️ Place <code>02_m2-v5-linkedin-schedule-timing.png</code> with caption in lesson 1.2</td>
               <td data-sort="66">1m 06s</td>
               <td data-sort="50499">50,499</td>
@@ -236,9 +237,9 @@
               <td data-sort="0.0079">$0.0079</td>
               <td>Skill applied; verified</td>
             </tr>
-            <tr data-date="2026-12-24">
+            <tr data-date="2026-12-24T21:02:20Z">
               <td data-sort="11">11</td>
-              <td data-sort="2026-12-24">24 Dec 2026</td>
+              <td data-sort="2026-12-24T21:02:20Z">24 Dec 2026 · 21:02 UTC</td>
               <td>📊 Build this report page (<code>session-report.html</code>) and deploy</td>
               <td data-sort="194">3m 14s</td>
               <td data-sort="170276">170,276</td>
@@ -248,22 +249,46 @@
               <td data-sort="0.0320">$0.0320</td>
               <td><code>9678258</code> pushed &amp; deployed</td>
             </tr>
-            <tr data-date="2026-12-24">
+            <tr data-date="2026-12-24T21:09:18Z">
               <td data-sort="12">12</td>
-              <td data-sort="2026-12-24">24 Dec 2026</td>
+              <td data-sort="2026-12-24T21:09:18Z">24 Dec 2026 · 21:09 UTC</td>
               <td>🗓️🖼️ Place remaining Module 2 images 03–10 in lessons 1.3, 2.1, 2.2, 2.3 with captions (8 images) and verify on reload</td>
               <td data-sort="394">6m 34s</td>
-              <td data-sort="49810">49,810</td>
-              <td data-sort="4256">4,256</td>
-              <td data-sort="3429">3,429</td>
-              <td data-sort="2462336">2,462,336</td>
-              <td data-sort="0.0144">$0.0144</td>
+              <td data-sort="52391">52,391</td>
+              <td data-sort="4787">4,787</td>
+              <td data-sort="3674">3,674</td>
+              <td data-sort="2699776">2,699,776</td>
+              <td data-sort="0.0156">$0.0156</td>
               <td>8 images placed &amp; verified</td>
             </tr>
-            <tr data-date="2026-12-24">
+            <tr data-date="2026-12-24T21:15:59Z">
               <td data-sort="13">13</td>
-              <td data-sort="2026-12-24">24 Dec 2026</td>
-              <td>📑 Add column sorting + paging to this tasks table (this update)</td>
+              <td data-sort="2026-12-24T21:15:59Z">24 Dec 2026 · 21:15 UTC</td>
+              <td>📑 Add column sorting + paging to this tasks table</td>
+              <td data-sort="183">3m 03s</td>
+              <td data-sort="47258">47,258</td>
+              <td data-sort="8113">8,113</td>
+              <td data-sort="4079">4,079</td>
+              <td data-sort="1713280">1,713,280</td>
+              <td data-sort="0.0133">$0.0133</td>
+              <td><code>fb96701</code> pushed &amp; deployed</td>
+            </tr>
+            <tr data-date="2026-12-24T21:32:59Z">
+              <td data-sort="14">14</td>
+              <td data-sort="2026-12-24T21:32:59Z">24 Dec 2026 · 21:32 UTC</td>
+              <td>📅 Add Date column + Today / Yesterday / This month / All time filter with live totals</td>
+              <td data-sort="150">2m 30s</td>
+              <td data-sort="175116">175,116</td>
+              <td data-sort="5355">5,355</td>
+              <td data-sort="2507">2,507</td>
+              <td data-sort="1018624">1,018,624</td>
+              <td data-sort="0.0225">$0.0225</td>
+              <td><code>16ab5f7</code> pushed &amp; deployed</td>
+            </tr>
+            <tr data-date="2026-12-24T21:38:27Z">
+              <td data-sort="15">15</td>
+              <td data-sort="2026-12-24T21:38:27Z">24 Dec 2026 · 21:38 UTC</td>
+              <td>🕒 Add time to Date column + Last 10 minutes filter (this update)</td>
               <td data-sort="0">live</td>
               <td data-sort="0">—</td>
               <td data-sort="0">—</td>
@@ -275,22 +300,23 @@
           </tbody>
           <tfoot>
             <tr>
-              <th colspan="3">Total (<span id="totals-range-label">All time</span>, as of 21:15:59 UTC)</th>
-              <th data-total="time">54m 01s active</th>
-              <th data-total="input">573,308</th>
-              <th data-total="output">64,646</th>
-              <th data-total="reasoning">43,078</th>
-              <th data-total="cache">23,686,144</th>
-              <th data-total="cost">$0.1575</th>
-              <th data-total="total">~24.4M tokens</th>
+              <th colspan="3">Total (<span id="totals-range-label">All time</span>, as of 21:38:27 UTC)</th>
+              <th data-total="time">59m 34s active</th>
+              <th data-total="input">798,263</th>
+              <th data-total="output">78,645</th>
+              <th data-total="reasoning">49,909</th>
+              <th data-total="cache">26,655,488</th>
+              <th data-total="cost">$0.1944</th>
+              <th data-total="total">~27.6M tokens</th>
             </tr>
           </tfoot>
         </table>
       </div>
       <p class="muted">
         ⏱️ “Active time” = first user request to last response for each task (model + tool execution).
-        Wall clock from first request (19:33:35 UTC) to this update (~21:16 UTC) is ~103 minutes;
-        the rest is time between messages. Task 13 (sorting + paging) is still in progress at snapshot.
+        Wall clock from first request (19:33:35 UTC) to this update (~21:41 UTC) is ~127 minutes;
+        the rest is time between messages. Task 15 (time in Date column + Last 10 min filter) is in progress at snapshot.
+        Dates are shown in UTC; the Last 10 min filter is relative to your current clock.
       </p>
     </section>
 
@@ -319,9 +345,9 @@
         <li>💾 <strong>Cache read</strong> — the repeated conversation context served from the provider's prompt cache on every call (counted separately from fresh input; this is why the total is large).</li>
         <li>✍️ <strong>Output</strong> — tokens written in assistant messages (including tool calls).</li>
         <li>🧠 <strong>Reasoning</strong> — internal reasoning tokens reported by the model.</li>
-        <li>🧮 <strong>Total processed</strong> = input + cache read + output + reasoning ≈ <strong>24,367,176</strong> tokens for tasks 1–12.</li>
-        <li>💵 Cost ≈ <strong>$0.1575</strong> (~16¢) for this session up to task 12.</li>
-        <li>📌 Numbers are read from Kilo's local session DB after each task; task 13 was still streaming when snapshotted, so its row is shown as live/— and excluded from the totals until the next refresh.</li>
+        <li>🧮 <strong>Total processed</strong> = input + cache read + output + reasoning ≈ <strong>27,582,305</strong> tokens for tasks 1–14.</li>
+        <li>💵 Cost ≈ <strong>$0.1944</strong> (~19¢) for this session up to task 14.</li>
+        <li>📌 Numbers are read from Kilo's local session DB after each task; task 15 was still streaming when snapshotted, so its row is shown as live/— and excluded from the totals until the next refresh.</li>
       </ul>
     </section>
   </main>
