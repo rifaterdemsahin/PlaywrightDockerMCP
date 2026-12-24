@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🧩 Skills — Skool Lessons &amp; Playwright Automation</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="index.html">🎭 <span>Playwright</span> Docker MCP</a>
+      <nav class="main" aria-label="Main navigation">
+        <a href="index.html">🏠 Home</a>
+        <a href="how-it-works.html">⚙️ How it works</a>
+        <a href="what-it-does.html">🎯 What it does</a>
+        <a href="why-use-it.html">💡 Why use it</a>
+        <a href="install-trigger.html">🚀 Install &amp; Trigger</a>
+        <a href="performance.html">⏱️ Performance</a>
+        <a href="session-timing.html">🕒 Session timing</a>
+        <a href="cost.html">💰 Cost</a>
+        <a href="skills.html" aria-current="page">🧩 Skills</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">🧩 Reusable skills · updated 24 Dec 2026</span>
+      <h1>Skills for Skool lessons &amp; browser automation</h1>
+      <p class="lead">
+        Repeatable playbooks stored in <code>.kilo/skill/</code> so every Skool lesson is
+        shipped the same way: 🎥 related video on top, ✨ emoji-friendly formatting,
+        📝 a standard Assignment section, and 💾 verified saves after reload.
+      </p>
+      <div>
+        <span class="pill ok">🎥 Video at top of every lesson</span>
+        <span class="pill ok">✨ Skool-friendly + emojis</span>
+        <span class="pill ok">📝 Assignment → community tab + assignment hub</span>
+        <span class="pill">🧑‍🏫 Creating &amp; updating lessons is the agent's task</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>🧭 Skill library</h2>
+      <div class="cards">
+        <a class="card" href="skills/manage-skool-lessons/SKILL.md">
+          <span class="emoji">🎬</span>
+          <h3>manage-skool-lessons</h3>
+          <p class="muted">
+            Owns Skool lessons end to end — create new lessons and update existing ones.
+            Mandatory recipe: 🎥 related video on top, ✨ emoji formatting, 📝 Assignment,
+            💾 save + reload verify.
+          </p>
+          <span class="go">Open the skill →</span>
+        </a>
+        <a class="card" href="skills/fix-skool-lesson/SKILL.md">
+          <span class="emoji">🛠️</span>
+          <h3>fix-skool-lesson</h3>
+          <p class="muted">
+            Clean a messy lesson into Skool-friendly, emoji-rich content: full-body HTML paste
+            via ClipboardEvent, image preservation, no stray fences or empty paragraphs.
+          </p>
+          <span class="go">Open the skill →</span>
+        </a>
+        <a class="card" href="skills/add-skool-assignment/SKILL.md">
+          <span class="emoji">📝</span>
+          <h3>add-skool-assignment</h3>
+          <p class="muted">
+            Adds the Assignment section (heading, intro, numbered steps, deliverable) with the
+            community-tab / assignment-hub instruction and verifies it after reload.
+          </p>
+          <span class="go">Open the skill →</span>
+        </a>
+        <a class="card" href="docs/INSTALL_TRIGGER.md">
+          <span class="emoji">🚀</span>
+          <h3>Playwright MCP setup</h3>
+          <p class="muted">
+            The browser automation layer behind the skills: Docker + CLI MCP servers,
+            Skool session export, and timing scripts.
+          </p>
+          <span class="go">See install &amp; trigger →</span>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>🎥 Lesson standard: related video on top</h2>
+      <ul>
+        <li>🔎 <strong>Find a related YouTube video first</strong> — search for the lesson topic (for this project: “Playwright MCP setup tutorial”).</li>
+        <li>🧲 <strong>Attach it at the top</strong> using the Skool editor's <strong>Add video</strong> button. Skool attaches the video to the lesson, rendered <em>above</em> the body content.</li>
+        <li>📤 <strong>No suitable YouTube video?</strong> Upload a local video file through the same Add video dialog (“or select file”).</li>
+        <li>🤖 <strong>Automation:</strong> <code>node scripts/skool-video.mjs --cli</code> (idempotent; reports <code>VIDEO_TOP_PRESENT=true</code> if already present).</li>
+        <li>✅ <strong>Verify:</strong> on a fresh load, the video thumbnail/player sits above <code>.ProseMirror</code>.</li>
+      </ul>
+      <p class="muted">
+        ✅ Verified on the lesson:
+        <a href="https://www.skool.com/delivery-pilot-8938/classroom/2ed69230?md=cefcf23179cb430289578d0fdf8d000d">🎯 Playwright MCP Setup &amp; Workflow Guide</a>
+        — top video:
+        <a href="https://www.youtube.com/watch?v=IixdI2bTR1g">Let AI Explore Your Site &amp; Write Tests with Playwright MCP!</a>.
+      </p>
+    </section>
+
+    <section>
+      <h2>🧑‍🏫 Lesson ownership</h2>
+      <p>
+        <strong>Updating lessons and creating lessons is the agent's task.</strong>
+        Use the same recipe for both:
+      </p>
+      <ol>
+        <li>🎥 Attach/verify the related video at the top.</li>
+        <li>✨ Keep the body Skool-friendly with emojis (headings, bullets, steps).</li>
+        <li>📝 Close with the <code>📝 Assignment</code> section; the post step says
+          “Post your result, screenshot, and total run time in the community tab using the
+          guidelines in the assignment hub.”</li>
+        <li>💾 Save in the same MCP session, reload, and verify before reporting done.</li>
+      </ol>
+      <pre><code># 🎥 ensure top video
+node scripts/skool-video.mjs --cli
+
+# 🛠️ fix/reformat a lesson (probe, then live)
+node scripts/skool-fix.mjs --cli --dry
+node scripts/skool-fix.mjs --cli
+
+# 📝 append assignment (only when missing)
+node scripts/skool-assignment.mjs --cli</code></pre>
+    </section>
+
+    <section>
+      <h2>🗂️ Update log</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Update</th><th>Where</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>24 Dec 2026</td>
+              <td>🎥 Related video added at the top of the Playwright MCP lesson; video-at-top became part of the lesson standard; create + update lessons recorded as the agent's task.</td>
+              <td><code>.kilo/skill/manage-skool-lessons/SKILL.md</code>, <code>scripts/skool-video.mjs</code>, <code>skills.html</code></td>
+            </tr>
+            <tr>
+              <td>24 Dec 2026</td>
+              <td>🛠️ Skool-friendly emoji rewrite + fix skill (full-body paste, image preservation, stray fence removal).</td>
+              <td><code>.kilo/skill/fix-skool-lesson/SKILL.md</code>, <code>scripts/skool-fix.mjs</code></td>
+            </tr>
+            <tr>
+              <td>24 Dec 2026</td>
+              <td>📝 Assignment step now points to the community tab using the guidelines in the assignment hub.</td>
+              <td><code>.kilo/skill/add-skool-assignment/SKILL.md</code>, <code>scripts/skool-assignment.mjs</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <span>🧩 Skills · <a href="index.html">🏠 Home</a></span>
+      <span><a href="what-it-does.html">🎯 What it does</a> · <a href="cost.html">💰 Cost</a> · <a href="session-timing.html">🕒 Session timing</a></span>
+    </div>
+  </footer>
+</body>
+</html>

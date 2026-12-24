@@ -28,6 +28,10 @@ Success markers:
 
 The page content lives in the `html` template inside `scripts/skool-fix.mjs`.
 
+## 🎥 Related video at the top (part of the lesson standard)
+
+Every lesson needs a related video at the top, above the body content. Attach it with the Skool editor's **Add video** button (`button[title="Add video"]` → `input[data-testid="add-video-input"]` → `form button:has-text("Add")`, wait for `Video added`, then `SAVE`). Skool attaches it to the lesson itself (rendered above `.ProseMirror`), not as a body node. If no related YouTube video exists, upload a local file through the same dialog. Automation: `node scripts/skool-video.mjs --cli`. Full lesson create/update ownership lives in the `manage-skool-lessons` skill.
+
 ## 🎨 Skool-friendly content style
 
 - **Emoji per heading**: `🚀 1. ...`, `⚙️ 2. ...`, `🧱 3. ...`, `📤 4. ...`, `📝 Assignment`.

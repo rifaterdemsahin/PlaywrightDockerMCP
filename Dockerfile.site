@@ -3,5 +3,6 @@ FROM nginx:alpine
 COPY *.html /usr/share/nginx/html/
 COPY assets /usr/share/nginx/html/assets
 COPY docs /usr/share/nginx/html/docs
+COPY .kilo/skill /usr/share/nginx/html/skills
 
 EXPOSE 80
