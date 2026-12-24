@@ -27,19 +27,19 @@
 
   <main class="wrap">
     <section class="hero">
-      <span class="eyebrow">📊 Session report · 24 Dec 2026 · 19:33–21:04 UTC</span>
+      <span class="eyebrow">📊 Session report · 24 Dec 2026 · 19:33–21:16 UTC</span>
       <h1>What got done, how long it took &amp; how many tokens it used</h1>
       <p class="lead">
         One page summary of the work completed in this session: Skool lesson updates,
-        reusable skills, the skills modal on this site, and the image placements.
+        reusable skills, the skills modal on this site, and the Module 2 image placements.
         Timing is active agent time per request; token numbers are captured from local
         Kilo session telemetry (<code>~/.local/share/kilo/kilo.db</code>) and rounded.
       </p>
       <div>
-        <span class="pill ok">🕒 Wall clock: ~91 min</span>
-        <span class="pill ok">⚡ Active agent time: ~46 min</span>
-        <span class="pill">🧮 ~20.6M tokens processed</span>
-        <span class="pill">💵 $0.1359 (~14¢)</span>
+        <span class="pill ok">🕒 Wall clock: ~103 min</span>
+        <span class="pill ok">⚡ Active agent time: ~56 min</span>
+        <span class="pill">🧮 ~24.4M tokens processed</span>
+        <span class="pill">💵 $0.1575 (~16¢)</span>
       </div>
     </section>
 
@@ -48,188 +48,229 @@
       <div class="cards">
         <div class="card">
           <span class="emoji">📥</span>
-          <h3>513,328 input tokens</h3>
+          <h3>573,308 input tokens</h3>
           <p class="muted">Fresh prompt tokens sent to the model (excluding cache reads).</p>
         </div>
         <div class="card">
           <span class="emoji">🧠</span>
-          <h3>19,985,664 cache reads</h3>
+          <h3>23,686,144 cache reads</h3>
           <p class="muted">Repeated conversation context served from cache — the bulk of processed tokens.</p>
         </div>
         <div class="card">
           <span class="emoji">✍️</span>
-          <h3>91,120 generated tokens</h3>
-          <p class="muted">55,208 output + 35,912 reasoning tokens.</p>
+          <h3>107,724 generated tokens</h3>
+          <p class="muted">64,646 output + 43,078 reasoning tokens.</p>
         </div>
         <div class="card">
           <span class="emoji">🧮</span>
-          <h3>~20,590,112 tokens total</h3>
-          <p class="muted">Input + cache reads + output + reasoning processed across the session.</p>
+          <h3>~24,367,176 tokens total</h3>
+          <p class="muted">Input + cache reads + output + reasoning processed across tasks 1–12.</p>
         </div>
       </div>
       <p class="muted">
-        Totals captured at <strong>21:03:46 UTC</strong> while this report page was still being written.
+        Totals captured at <strong>21:15:59 UTC</strong> at the end of task 12; task 13 (sorting + paging,
+        this update) is still running and is not included in the totals row.
         Cost is the model-spend estimate reported by Kilo for
         <code>deepseek-ai/DeepSeek-V4.1-Flash-1214</code> (DeepInfra).
       </p>
     </section>
 
     <section>
-      <h2>✅ Completed tasks</h2>
+      <h2 id="tasks">✅ Completed tasks</h2>
+      <div class="table-controls">
+        <label for="tasks-per-page">🔎 Rows per page
+          <select id="tasks-per-page" aria-label="Rows per page">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="25">25</option>
+          </select>
+        </label>
+        <span class="muted" id="tasks-count">13 tasks</span>
+        <div class="pager" aria-label="Task table pagination">
+          <button type="button" class="btn" id="tasks-prev">◀ Prev</button>
+          <span id="tasks-page-info">Page 1</span>
+          <button type="button" class="btn" id="tasks-next">Next ▶</button>
+        </div>
+      </div>
+      <p class="muted sort-hint">💡 Click a column heading to sort ascending / descending. Pagination and sorting run in your browser.</p>
       <div class="table-wrap">
-        <table>
+        <table id="tasks-table">
           <thead>
             <tr>
-              <th>#</th>
-              <th>Task</th>
-              <th>⏱️ Active time</th>
-              <th>📥 Input</th>
-              <th>✍️ Output</th>
-              <th>🧠 Reasoning</th>
-              <th>💾 Cache read</th>
-              <th>💵 Cost</th>
-              <th>📦 Shipped</th>
+              <th data-col="0" aria-sort="ascending"><button type="button" class="sort-btn" data-key="num" data-type="number">#</button></th>
+              <th data-col="1"><button type="button" class="sort-btn" data-key="task" data-type="text">Task</button></th>
+              <th data-col="2"><button type="button" class="sort-btn" data-key="time" data-type="number">⏱️ Active time</button></th>
+              <th data-col="3"><button type="button" class="sort-btn" data-key="input" data-type="number">📥 Input</button></th>
+              <th data-col="4"><button type="button" class="sort-btn" data-key="output" data-type="number">✍️ Output</button></th>
+              <th data-col="5"><button type="button" class="sort-btn" data-key="reasoning" data-type="number">🧠 Reasoning</button></th>
+              <th data-col="6"><button type="button" class="sort-btn" data-key="cache" data-type="number">💾 Cache read</button></th>
+              <th data-col="7"><button type="button" class="sort-btn" data-key="cost" data-type="number">💵 Cost</button></th>
+              <th data-col="8"><button type="button" class="sort-btn" data-key="shipped" data-type="text">📦 Shipped</button></th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>1</td>
+              <td data-sort="1">1</td>
               <td>🎭 Set terminal title to <code>🎭 Playwright</code> (iTerm2 AppleScript + tty probing)</td>
-              <td>23s</td>
-              <td>40,548</td>
-              <td>1,280</td>
-              <td>1,337</td>
-              <td>389,504</td>
-              <td>$0.0059</td>
+              <td data-sort="23">23s</td>
+              <td data-sort="40548">40,548</td>
+              <td data-sort="1280">1,280</td>
+              <td data-sort="1337">1,337</td>
+              <td data-sort="389504">389,504</td>
+              <td data-sort="0.0059">$0.0059</td>
               <td>iTerm2 tab renamed</td>
             </tr>
             <tr>
-              <td>2</td>
+              <td data-sort="2">2</td>
               <td>📝 Update Skool lesson assignment step to post in the <strong>community tab</strong> using the <strong>assignment hub</strong> guidelines</td>
-              <td>1m 30s</td>
-              <td>17,146</td>
-              <td>2,531</td>
-              <td>2,021</td>
-              <td>532,224</td>
-              <td>$0.0046</td>
+              <td data-sort="90">1m 30s</td>
+              <td data-sort="17146">17,146</td>
+              <td data-sort="2531">2,531</td>
+              <td data-sort="2021">2,021</td>
+              <td data-sort="532224">532,224</td>
+              <td data-sort="0.0046">$0.0046</td>
               <td><code>cbb9b47</code> pushed</td>
             </tr>
             <tr>
-              <td>3</td>
+              <td data-sort="3">3</td>
               <td>✅ Re-verify the live lesson update on a fresh load</td>
-              <td>6s</td>
-              <td>19,280</td>
-              <td>231</td>
-              <td>35</td>
-              <td>107,904</td>
-              <td>$0.0023</td>
+              <td data-sort="6">6s</td>
+              <td data-sort="19280">19,280</td>
+              <td data-sort="231">231</td>
+              <td data-sort="35">35</td>
+              <td data-sort="107904">107,904</td>
+              <td data-sort="0.0023">$0.0023</td>
               <td>Verified</td>
             </tr>
             <tr>
-              <td>4</td>
+              <td data-sort="4">4</td>
               <td>🛠️ Reformat lesson into Skool-friendly emoji content (stray fences, empty paragraphs, images preserved) + add <code>fix-skool-lesson</code> skill</td>
-              <td>5m 29s</td>
-              <td>24,847</td>
-              <td>6,623</td>
-              <td>4,960</td>
-              <td>1,028,736</td>
-              <td>$0.0088</td>
+              <td data-sort="329">5m 29s</td>
+              <td data-sort="24847">24,847</td>
+              <td data-sort="6623">6,623</td>
+              <td data-sort="4960">4,960</td>
+              <td data-sort="1028736">1,028,736</td>
+              <td data-sort="0.0088">$0.0088</td>
               <td><code>2a4fd52</code> pushed</td>
             </tr>
             <tr>
-              <td>5</td>
+              <td data-sort="5">5</td>
               <td>🎥 Add related YouTube video at top of lesson, create <code>skills.html</code>, add <code>manage-skool-lessons</code> skill, nav links across site</td>
-              <td>17m 00s</td>
-              <td>54,895</td>
-              <td>16,572</td>
-              <td>7,732</td>
-              <td>5,042,944</td>
-              <td>$0.0274</td>
+              <td data-sort="1020">17m 00s</td>
+              <td data-sort="54895">54,895</td>
+              <td data-sort="16572">16,572</td>
+              <td data-sort="7732">7,732</td>
+              <td data-sort="5042944">5,042,944</td>
+              <td data-sort="0.0274">$0.0274</td>
               <td><code>e0b81de</code> pushed</td>
             </tr>
             <tr>
-              <td>6</td>
+              <td data-sort="6">6</td>
               <td>🪟 Skills on home page + deploy-time footer + modal popup with markdown preview &amp; download; deploy to Fly</td>
-              <td>3m 03s</td>
-              <td>68,239</td>
-              <td>8,294</td>
-              <td>4,621</td>
-              <td>2,499,328</td>
-              <td>$0.0178</td>
+              <td data-sort="183">3m 03s</td>
+              <td data-sort="68239">68,239</td>
+              <td data-sort="8294">8,294</td>
+              <td data-sort="4621">4,621</td>
+              <td data-sort="2499328">2,499,328</td>
+              <td data-sort="0.0178">$0.0178</td>
               <td><code>4b5d948</code> pushed &amp; deployed</td>
             </tr>
             <tr>
-              <td>7</td>
+              <td data-sort="7">7</td>
               <td>🚀 Re-deploy + live modal/download verification</td>
-              <td>1m 22s</td>
-              <td>25,085</td>
-              <td>656</td>
-              <td>731</td>
-              <td>668,416</td>
-              <td>$0.0048</td>
+              <td data-sort="82">1m 22s</td>
+              <td data-sort="25085">25,085</td>
+              <td data-sort="656">656</td>
+              <td data-sort="731">731</td>
+              <td data-sort="668416">668,416</td>
+              <td data-sort="0.0048">$0.0048</td>
               <td>Verified live</td>
             </tr>
             <tr>
-              <td>8</td>
+              <td data-sort="8">8</td>
               <td>👋 Add <code>community-introduction</code> skill (Delivery Pilot welcome template + Start Here links + intro video), card on skills/home, deploy</td>
-              <td>1m 24s</td>
-              <td>3,869</td>
-              <td>3,371</td>
-              <td>632</td>
-              <td>885,632</td>
-              <td>$0.0042</td>
+              <td data-sort="84">1m 24s</td>
+              <td data-sort="3869">3,869</td>
+              <td data-sort="3371">3,371</td>
+              <td data-sort="632">632</td>
+              <td data-sort="885632">885,632</td>
+              <td data-sort="0.0042">$0.0042</td>
               <td><code>c3de818</code> pushed &amp; deployed</td>
             </tr>
             <tr>
-              <td>9</td>
+              <td data-sort="9">9</td>
               <td>🖼️ Add <code>place-lesson-image</code> skill + <code>skool-add-image.mjs</code>; place <code>01_m2-v1-bot-architecture-guardrails.png</code> with caption in lesson 1.1; deploy</td>
-              <td>12m 50s</td>
-              <td>48,814</td>
-              <td>11,584</td>
-              <td>9,435</td>
-              <td>5,605,376</td>
-              <td>$0.0274</td>
+              <td data-sort="770">12m 50s</td>
+              <td data-sort="48814">48,814</td>
+              <td data-sort="11584">11,584</td>
+              <td data-sort="9435">9,435</td>
+              <td data-sort="5605376">5,605,376</td>
+              <td data-sort="0.0274">$0.0274</td>
               <td><code>87927e9</code> pushed &amp; deployed</td>
             </tr>
             <tr>
-              <td>10</td>
+              <td data-sort="10">10</td>
               <td>🗓️ Place <code>02_m2-v5-linkedin-schedule-timing.png</code> with caption in lesson 1.2</td>
-              <td>1m 06s</td>
-              <td>50,499</td>
-              <td>1,021</td>
-              <td>335</td>
-              <td>857,728</td>
-              <td>$0.0079</td>
+              <td data-sort="66">1m 06s</td>
+              <td data-sort="50499">50,499</td>
+              <td data-sort="1021">1,021</td>
+              <td data-sort="335">335</td>
+              <td data-sort="857728">857,728</td>
+              <td data-sort="0.0079">$0.0079</td>
               <td>Skill applied; verified</td>
             </tr>
             <tr>
-              <td>11</td>
-              <td>📊 Build this report page (<code>session-report.html</code>)</td>
-              <td>~2m (live)</td>
-              <td>160,106</td>
-              <td>3,045</td>
-              <td>4,073</td>
-              <td>2,367,872</td>
-              <td>$0.0247</td>
-              <td>In progress at snapshot</td>
+              <td data-sort="11">11</td>
+              <td>📊 Build this report page (<code>session-report.html</code>) and deploy</td>
+              <td data-sort="194">3m 14s</td>
+              <td data-sort="170276">170,276</td>
+              <td data-sort="8227">8,227</td>
+              <td data-sort="7810">7,810</td>
+              <td data-sort="3606016">3,606,016</td>
+              <td data-sort="0.0320">$0.0320</td>
+              <td><code>9678258</code> pushed &amp; deployed</td>
             </tr>
             <tr>
-              <th colspan="2">Total (as of 21:03:46 UTC)</th>
-              <th>~46m active</th>
-              <th>513,328</th>
-              <th>55,208</th>
-              <th>35,912</th>
-              <th>19,985,664</th>
-              <th>$0.1359</th>
-              <th>~20.6M tokens</th>
+              <td data-sort="12">12</td>
+              <td>🗓️🖼️ Place remaining Module 2 images 03–10 in lessons 1.3, 2.1, 2.2, 2.3 with captions (8 images) and verify on reload</td>
+              <td data-sort="394">6m 34s</td>
+              <td data-sort="49810">49,810</td>
+              <td data-sort="4256">4,256</td>
+              <td data-sort="3429">3,429</td>
+              <td data-sort="2462336">2,462,336</td>
+              <td data-sort="0.0144">$0.0144</td>
+              <td>8 images placed &amp; verified</td>
+            </tr>
+            <tr>
+              <td data-sort="13">13</td>
+              <td>📑 Add column sorting + paging to this tasks table (this update)</td>
+              <td data-sort="0">live</td>
+              <td data-sort="0">—</td>
+              <td data-sort="0">—</td>
+              <td data-sort="0">—</td>
+              <td data-sort="0">—</td>
+              <td data-sort="0">—</td>
+              <td>In progress at snapshot</td>
             </tr>
           </tbody>
+          <tfoot>
+            <tr>
+              <th colspan="2">Total (tasks 1–12, as of 21:15:59 UTC)</th>
+              <th>54m 01s active</th>
+              <th>573,308</th>
+              <th>64,646</th>
+              <th>43,078</th>
+              <th>23,686,144</th>
+              <th>$0.1575</th>
+              <th>~24.4M tokens</th>
+            </tr>
+          </tfoot>
         </table>
       </div>
       <p class="muted">
         ⏱️ “Active time” = first user request to last response for each task (model + tool execution).
-        Wall clock from first request (19:33:35 UTC) to report generation (~21:04 UTC) is ~91 minutes;
-        the rest is time between messages. Task 11 is still running while this page is written.
+        Wall clock from first request (19:33:35 UTC) to this update (~21:16 UTC) is ~103 minutes;
+        the rest is time between messages. Task 13 (sorting + paging) is still in progress at snapshot.
       </p>
     </section>
 
@@ -243,7 +284,7 @@
           <tbody>
             <tr><td><code>scripts/skool-fix.mjs</code></td><td>CLI</td><td>7.8 s</td><td>Lesson reformatted + verified (<code>SKOOL_PAGE_FIXED=true</code>)</td></tr>
             <tr><td><code>scripts/skool-video.mjs</code> probe</td><td>CLI</td><td>5.1 s</td><td>Top video detected (<code>VIDEO_TOP_PRESENT=true</code>)</td></tr>
-            <tr><td><code>scripts/skool-add-image.mjs</code> dry / live</td><td>CLI</td><td>~12.8–13.5 s / ~21.1 s</td><td>Image + caption placed and verified (<code>IMAGE_ADDED=true</code>)</td></tr>
+            <tr><td><code>scripts/skool-add-image.mjs</code> dry / live</td><td>CLI</td><td>~13–15 s / ~21 s per image</td><td>8 Module 2 images + captions placed and verified (<code>IMAGE_ADDED=true</code>)</td></tr>
             <tr><td>Skills modal live check</td><td>Playwright MCP</td><td>8.2 s</td><td>Modal content + download link rendered</td></tr>
             <tr><td>Fly site deploy</td><td><code>fly deploy --remote-only</code></td><td>~30–60 s</td><td>Site live at playwright-docker-mcp.fly.dev</td></tr>
           </tbody>
@@ -258,9 +299,9 @@
         <li>💾 <strong>Cache read</strong> — the repeated conversation context served from the provider's prompt cache on every call (counted separately from fresh input; this is why the total is large).</li>
         <li>✍️ <strong>Output</strong> — tokens written in assistant messages (including tool calls).</li>
         <li>🧠 <strong>Reasoning</strong> — internal reasoning tokens reported by the model.</li>
-        <li>🧮 <strong>Total processed</strong> = input + cache read + output + reasoning ≈ <strong>20,590,112</strong> tokens.</li>
-        <li>💵 Cost ≈ <strong>$0.1359</strong> (~14¢) for this session.</li>
-        <li>📌 Numbers are read from Kilo's local session DB after the work; the final row (this report) was still streaming when snapshotted, so treat it as ± a few thousand tokens.</li>
+        <li>🧮 <strong>Total processed</strong> = input + cache read + output + reasoning ≈ <strong>24,367,176</strong> tokens for tasks 1–12.</li>
+        <li>💵 Cost ≈ <strong>$0.1575</strong> (~16¢) for this session up to task 12.</li>
+        <li>📌 Numbers are read from Kilo's local session DB after each task; task 13 was still streaming when snapshotted, so its row is shown as live/— and excluded from the totals until the next refresh.</li>
       </ul>
     </section>
   </main>
@@ -272,5 +313,6 @@
     </div>
   </footer>
   <script src="assets/deploy-time.js" defer></script>
+  <script src="assets/session-report.js" defer></script>
 </body>
 </html>

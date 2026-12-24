@@ -662,6 +662,95 @@ body.modal-open {
   color: #06251f;
 }
 
+.table-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0 4px;
+}
+
+.table-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.table-controls select {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 8px;
+  font: inherit;
+}
+
+.pager {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pager span {
+  color: var(--muted);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sort-hint {
+  font-size: 0.82rem;
+  margin: 0 0 10px;
+}
+
+#tasks-table thead th {
+  white-space: nowrap;
+}
+
+#tasks-table thead th button.sort-btn {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+}
+
+#tasks-table thead th button.sort-btn:hover,
+#tasks-table thead th button.sort-btn:focus-visible {
+  color: var(--accent);
+}
+
+#tasks-table thead th[aria-sort="ascending"] button.sort-btn::after {
+  content: "▲";
+  color: var(--accent);
+  font-size: 0.7em;
+}
+
+#tasks-table thead th[aria-sort="descending"] button.sort-btn::after {
+  content: "▼";
+  color: var(--accent);
+  font-size: 0.7em;
+}
+
+#tasks-table tbody tr:hover {
+  background: rgba(94, 234, 212, 0.05);
+}
+
+#tasks-table tfoot th {
+  background: var(--card-2);
+  font-weight: 700;
+}
+
 @media (max-width: 640px) {
   .hero {
     padding-top: 32px;
