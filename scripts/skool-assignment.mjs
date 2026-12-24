@@ -16,7 +16,7 @@ const items = [
   "Export your logged-in Skool session: python3 scripts/export-skool-state.py",
   "Run the Playwright Docker MCP task: node scripts/skool-emoji.mjs",
   "Reload the lesson and confirm the emoji appears in the lesson title.",
-  "Post your result, screenshot, and total run time in the community.",
+  "Post your result, screenshot, and total run time in the community tab using the guidelines in the assignment hub.",
 ];
 
 const steps = [

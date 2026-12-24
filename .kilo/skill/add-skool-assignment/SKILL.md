@@ -51,7 +51,7 @@ The script runs the MCP tool sequence below in a single Docker MCP session.
      - `Export your logged-in Skool session: python3 scripts/export-skool-state.py`
      - `Run the Playwright Docker MCP task: node scripts/skool-emoji.mjs`
      - `Reload the lesson and confirm the emoji appears in the lesson title.`
-     - `Post your result, screenshot, and total run time in the community.`
+     - `Post your result, screenshot, and total run time in the community tab using the guidelines in the assignment hub.`
 8. **Exit the list and add the deliverable line**.
    - `browser_press_key` `{ "key": "Enter" }` twice (first creates item 5, second exits the list to a paragraph)
    - `browser_type` target `.ProseMirror`, `text: "Deliverable: a passing run with TITLE_UPDATED=true and the timing in milliseconds."`, `slowly: true`
@@ -74,6 +74,21 @@ The script runs the MCP tool sequence below in a single Docker MCP session.
       }
       ```
     - Expect `hasAssignmentHeading: true`, the numbered items, and `Deliverable: ...`.
+
+## ✏️ Update an existing assignment item
+
+If the lesson already has a `📝 Assignment` section, do not re-run the append script (it would duplicate the section). Edit the existing list item in place, in a **single MCP session**:
+
+1. `browser_navigate` to the lesson URL.
+2. `browser_click` target `.sc-7d1f88cd-0 button:not([aria-label])` to open the editor.
+3. `browser_click` target `.ProseMirror ol li:last-child p` (or the target item's `ol li:nth-child(N) p`).
+4. `browser_press_key` `{ "key": "Meta+ArrowLeft" }` to go to the start of the line.
+5. `browser_press_key` `{ "key": "Meta+Shift+ArrowRight" }` to select the whole line.
+6. `browser_type` target `.ProseMirror`, replacement text, `slowly: true`.
+7. `browser_click` target `button:has-text("SAVE")`.
+8. `browser_navigate` again and `browser_evaluate` the Assignment snippet to confirm the new text persisted.
+
+> The final community-post step must say: **"Post your result, screenshot, and total run time in the community tab using the guidelines in the assignment hub."**
 
 ## ⚠️ Gotchas learned from the live run
 
