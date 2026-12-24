@@ -6,6 +6,7 @@ import { runSteps } from "./mcp-run.mjs";
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const args = process.argv.slice(2);
 const mode = args.includes("--cli") ? "cli" : "docker";
+const memberArg = args.find((a) => a.startsWith("--member="))?.slice("--member=".length);
 const url = "https://www.skool.com/delivery-pilot-8938/-/members";
 const outDir = path.join(root, "out");
 fs.mkdirSync(outDir, { recursive: true });
@@ -48,7 +49,7 @@ function pickCourses(bio) {
     keys = ["doSessions", "cohorts"];
   } else if (has(/scientist|phd|academic|researcher|retired|stud/)) {
     keys = ["associate", "examPrep"];
-  } else if (has(/student|learning|curious|certif/)) {
+  } else if (has(/student|learning|curious|certif|stronger|smarter|improve|growth/)) {
     keys = ["doSessions", "associate"];
   } else {
     keys = ["cohorts", "doSessions"];
@@ -207,8 +208,71 @@ const summary = {
 };
 
 fs.writeFileSync(path.join(outDir, "members.json"), JSON.stringify(members, null, 2));
-fs.writeFileSync(path.join(outDir, "member-progression-plan.json"), JSON.stringify({ summary, members }, null, 2));
 fs.writeFileSync(path.join(outDir, "member-progression-summary.json"), JSON.stringify(summary, null, 2));
+
+let targets = members;
+if (memberArg) {
+  const norm = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
+  const needle = norm(memberArg);
+  targets = members.filter(
+    (m) => norm(m.name).includes(needle) || norm(m.username).includes(needle)
+  );
+  if (!targets.length) {
+    console.error(`No member matched "${memberArg}".`);
+    process.exit(1);
+  }
+  const t = targets[0];
+  const slug = t.username || t.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const singlePlan = {
+    scrapedAt: summary.scrapedAt,
+    member: {
+      level: t.level,
+      levelName: t.levelName,
+      name: t.name,
+      username: t.username,
+      vip: t.vip,
+      bio: t.bio,
+      active: t.active,
+      joined: t.joined,
+      membership: t.membership,
+      source: t.source,
+      profileUrl: t.profileUrl,
+    },
+    plan: t.plan,
+  };
+  fs.writeFileSync(path.join(outDir, `member-plan-${slug}.json`), JSON.stringify(singlePlan, null, 2));
+  const singleMd = [
+    `# ${t.levelEmoji} ${t.name} — ${t.levelName} (Level ${t.level})`,
+    "",
+    `- **Username:** @${t.username}`,
+    `- **Bio:** ${t.bio || "—"}`,
+    `- **Activity:** ${t.active || "—"} · **Joined:** ${t.joined || "—"} · **Membership:** ${t.membership || "—"}`,
+    `- **Profile:** https://www.skool.com${t.profileUrl}`,
+    "",
+    "## 🎯 Plan",
+    "",
+    `- **Unlock:** ${t.plan.benefit}`,
+    `- **Next step:** ${t.plan.nextStep}`,
+    `- **Leaderboard:** ${t.plan.leaderboardAction} (+${t.plan.leaderboardPoints} pts)`,
+    `- **Courses:** ${t.plan.recommendedCourses.map((c) => `${c.emoji} ${c.name}`).join(", ")}`,
+    "",
+    "## 💬 Draft message",
+    "",
+    "```text",
+    t.plan.draftMessage,
+    "```",
+    "",
+  ].join("\n");
+  fs.writeFileSync(path.join(outDir, `member-plan-${slug}.md`), singleMd);
+  console.log(`MEMBER_MATCHED=${t.name} (@${t.username}) level=${t.level} ${t.levelName}`);
+  console.log(`MEMBER_PLAN=${path.join(outDir, `member-plan-${slug}.md`)}`);
+  console.log("--- DRAFT MESSAGE ---");
+  console.log(t.plan.draftMessage);
+  console.log("--- END DRAFT ---");
+  process.exit(0);
+}
+
+fs.writeFileSync(path.join(outDir, "member-progression-plan.json"), JSON.stringify({ summary, members }, null, 2));
 
 // markdown plan
 const md = [];
