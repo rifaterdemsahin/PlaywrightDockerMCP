@@ -129,6 +129,35 @@
       </div>
     </section>
 
+    <section id="skills-preview">
+      <h2>🧩 Skills</h2>
+      <p class="muted">
+        Reusable Skool lesson playbooks stored in <code>.kilo/skill/</code>. Click any skill to
+        open it in a popup with a download button on the
+        <a href="skills.html">🧩 Skills page</a>.
+      </p>
+      <div class="cards">
+        <a class="card" href="skills.html#skill-manage-skool-lessons">
+          <span class="emoji">🎬</span>
+          <h3>manage-skool-lessons</h3>
+          <p class="muted">Create &amp; update Skool lessons: 🎥 related video on top, ✨ emoji formatting, 📝 Assignment, 💾 save + verify.</p>
+          <span class="go">Open the skill →</span>
+        </a>
+        <a class="card" href="skills.html#skill-fix-skool-lesson">
+          <span class="emoji">🛠️</span>
+          <h3>fix-skool-lesson</h3>
+          <p class="muted">Fix messy lessons into Skool-friendly, emoji-rich content with image preservation.</p>
+          <span class="go">Open the skill →</span>
+        </a>
+        <a class="card" href="skills.html#skill-add-skool-assignment">
+          <span class="emoji">📝</span>
+          <h3>add-skool-assignment</h3>
+          <p class="muted">Add the standard Assignment section pointing to the community tab + assignment hub.</p>
+          <span class="go">Open the skill →</span>
+        </a>
+      </div>
+    </section>
+
     <section>
       <h2>⚡ Quick start</h2>
       <pre><code>npm install
@@ -162,8 +191,9 @@ node scripts/skool-emoji.mjs --timing=out/skool-emoji-docker.json</code></pre>
   <footer class="site">
     <div class="wrap">
       <span>🎭 Playwright Docker MCP · built 2026-12-24</span>
-      <span><a href="docs/INSTALL_TRIGGER.md">📄 Install &amp; Trigger</a> · <a href="docs/PERFORMANCE.md">⏱️ Performance</a> · <a href="session-timing.html">🕒 Session timing</a> · <a href="cost.html">💰 Cost</a> · <a href="skills.html">🧩 Skills</a></span>
+      <span><a href="docs/INSTALL_TRIGGER.md">📄 Install &amp; Trigger</a> · <a href="docs/PERFORMANCE.md">⏱️ Performance</a> · <a href="session-timing.html">🕒 Session timing</a> · <a href="cost.html">💰 Cost</a> · <a href="skills.html">🧩 Skills</a> · <span class="deploy-time" data-deploy-time>🚀 Deployed: loading…</span></span>
     </div>
   </footer>
+  <script src="assets/deploy-time.js" defer></script>
 </body>
 </html>

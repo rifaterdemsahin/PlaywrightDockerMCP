@@ -5,4 +5,8 @@ COPY assets /usr/share/nginx/html/assets
 COPY docs /usr/share/nginx/html/docs
 COPY .kilo/skill /usr/share/nginx/html/skills
 
+RUN printf '{"deployedAt":"%s","commit":"%s"}\n' \
+    "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${SOURCE_COMMIT:-local}" \
+    > /usr/share/nginx/html/deploy-info.json
+
 EXPOSE 80

@@ -44,7 +44,7 @@
     <section>
       <h2>🧭 Skill library</h2>
       <div class="cards">
-        <a class="card" href="skills/manage-skool-lessons/SKILL.md">
+        <a class="card" href="skills/manage-skool-lessons/SKILL.md" data-skill="manage-skool-lessons" data-skill-title="🎬 manage-skool-lessons">
           <span class="emoji">🎬</span>
           <h3>manage-skool-lessons</h3>
           <p class="muted">
@@ -54,7 +54,7 @@
           </p>
           <span class="go">Open the skill →</span>
         </a>
-        <a class="card" href="skills/fix-skool-lesson/SKILL.md">
+        <a class="card" href="skills/fix-skool-lesson/SKILL.md" data-skill="fix-skool-lesson" data-skill-title="🛠️ fix-skool-lesson">
           <span class="emoji">🛠️</span>
           <h3>fix-skool-lesson</h3>
           <p class="muted">
@@ -63,7 +63,7 @@
           </p>
           <span class="go">Open the skill →</span>
         </a>
-        <a class="card" href="skills/add-skool-assignment/SKILL.md">
+        <a class="card" href="skills/add-skool-assignment/SKILL.md" data-skill="add-skool-assignment" data-skill-title="📝 add-skool-assignment">
           <span class="emoji">📝</span>
           <h3>add-skool-assignment</h3>
           <p class="muted">
@@ -71,15 +71,6 @@
             community-tab / assignment-hub instruction and verifies it after reload.
           </p>
           <span class="go">Open the skill →</span>
-        </a>
-        <a class="card" href="docs/INSTALL_TRIGGER.md">
-          <span class="emoji">🚀</span>
-          <h3>Playwright MCP setup</h3>
-          <p class="muted">
-            The browser automation layer behind the skills: Docker + CLI MCP servers,
-            Skool session export, and timing scripts.
-          </p>
-          <span class="go">See install &amp; trigger →</span>
         </a>
       </div>
     </section>
@@ -158,8 +149,24 @@ node scripts/skool-assignment.mjs --cli</code></pre>
   <footer class="site">
     <div class="wrap">
       <span>🧩 Skills · <a href="index.html">🏠 Home</a></span>
-      <span><a href="what-it-does.html">🎯 What it does</a> · <a href="cost.html">💰 Cost</a> · <a href="session-timing.html">🕒 Session timing</a></span>
+      <span><a href="what-it-does.html">🎯 What it does</a> · <a href="cost.html">💰 Cost</a> · <a href="session-timing.html">🕒 Session timing</a> · <span class="deploy-time" data-deploy-time>🚀 Deployed: loading…</span></span>
     </div>
   </footer>
+  <div class="modal-backdrop" id="skill-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="skill-modal-title">
+      <div class="modal-header">
+        <h3 id="skill-modal-title">📄 Skill</h3>
+        <button class="modal-close" type="button" data-skill-close aria-label="Close skill modal">✕</button>
+      </div>
+      <div class="modal-body" id="skill-modal-body"></div>
+      <div class="modal-footer">
+        <a class="btn primary" id="skill-modal-download" href="#" download>⬇️ Download skill</a>
+        <button class="btn" type="button" data-skill-close>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/deploy-time.js" defer></script>
+  <script src="assets/skills.js" defer></script>
 </body>
 </html>
