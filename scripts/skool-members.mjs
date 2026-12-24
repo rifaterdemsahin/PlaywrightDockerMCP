@@ -12,7 +12,7 @@ const outDir = path.join(root, "out");
 fs.mkdirSync(outDir, { recursive: true });
 
 const LEVELS = {
-  1: { name: "Passenger", emoji: "🧳", benefit: 'Unlock "🏅 Students → Certified Architect Professional"; you can always be invited to cohort events (or watch them).', nextStep: "Introduce yourself in the Community tab and finish one lesson from the classroom.", leaderboard: "Write your intro post", points: 5 },
+  1: { name: "Passenger", emoji: "🧳", benefit: 'Unlock "🏅 Students → Certified Architect Professional"; you are always invited to cohort events or watch them.', nextStep: "Introduce yourself in the Community tab, finish one lesson from the classroom, then complete the 📝 Assignment for that lesson.", leaderboard: "Write your intro post", points: 5 },
   2: { name: "Boarding", emoji: "🎫", benefit: 'Unlock "📝 Students → Exam Prep" and full online courses.', nextStep: "Complete the next online course module and book your Exam Prep session this week.", leaderboard: "Finish an online course module", points: 15 },
   3: { name: "Navigator", emoji: "🧭", benefit: "You can participate in onsite sessions and act as an onsite coordinator.", nextStep: "Claim a coordinator slot at the next onsite meetup (Cambridge, Oxford, London or Reading) and bring one guest.", leaderboard: "Coordinate or host an onsite session", points: 50 },
   4: { name: "Cadet", emoji: "🛫", benefit: "Publish your own content to the community.", nextStep: "Create and publish one short lesson, post or walkthrough from what you just built.", leaderboard: "Publish original content", points: 50 },
