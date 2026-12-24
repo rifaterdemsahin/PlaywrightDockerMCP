@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📊 Session report — tasks, timing &amp; tokens</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="index.html">🎭 <span>Playwright</span> Docker MCP</a>
+      <nav class="main" aria-label="Main navigation">
+        <a href="index.html">🏠 Home</a>
+        <a href="how-it-works.html">⚙️ How it works</a>
+        <a href="what-it-does.html">🎯 What it does</a>
+        <a href="why-use-it.html">💡 Why use it</a>
+        <a href="install-trigger.html">🚀 Install &amp; Trigger</a>
+        <a href="performance.html">⏱️ Performance</a>
+        <a href="session-timing.html">🕒 Session timing</a>
+        <a href="cost.html">💰 Cost</a>
+        <a href="skills.html">🧩 Skills</a>
+        <a href="session-report.html" aria-current="page">📊 Report</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">📊 Session report · 24 Dec 2026 · 19:33–21:04 UTC</span>
+      <h1>What got done, how long it took &amp; how many tokens it used</h1>
+      <p class="lead">
+        One page summary of the work completed in this session: Skool lesson updates,
+        reusable skills, the skills modal on this site, and the image placements.
+        Timing is active agent time per request; token numbers are captured from local
+        Kilo session telemetry (<code>~/.local/share/kilo/kilo.db</code>) and rounded.
+      </p>
+      <div>
+        <span class="pill ok">🕒 Wall clock: ~91 min</span>
+        <span class="pill ok">⚡ Active agent time: ~46 min</span>
+        <span class="pill">🧮 ~20.6M tokens processed</span>
+        <span class="pill">💵 $0.1359 (~14¢)</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>🔢 Totals at a glance</h2>
+      <div class="cards">
+        <div class="card">
+          <span class="emoji">📥</span>
+          <h3>513,328 input tokens</h3>
+          <p class="muted">Fresh prompt tokens sent to the model (excluding cache reads).</p>
+        </div>
+        <div class="card">
+          <span class="emoji">🧠</span>
+          <h3>19,985,664 cache reads</h3>
+          <p class="muted">Repeated conversation context served from cache — the bulk of processed tokens.</p>
+        </div>
+        <div class="card">
+          <span class="emoji">✍️</span>
+          <h3>91,120 generated tokens</h3>
+          <p class="muted">55,208 output + 35,912 reasoning tokens.</p>
+        </div>
+        <div class="card">
+          <span class="emoji">🧮</span>
+          <h3>~20,590,112 tokens total</h3>
+          <p class="muted">Input + cache reads + output + reasoning processed across the session.</p>
+        </div>
+      </div>
+      <p class="muted">
+        Totals captured at <strong>21:03:46 UTC</strong> while this report page was still being written.
+        Cost is the model-spend estimate reported by Kilo for
+        <code>deepseek-ai/DeepSeek-V4.1-Flash-1214</code> (DeepInfra).
+      </p>
+    </section>
+
+    <section>
+      <h2>✅ Completed tasks</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Task</th>
+              <th>⏱️ Active time</th>
+              <th>📥 Input</th>
+              <th>✍️ Output</th>
+              <th>🧠 Reasoning</th>
+              <th>💾 Cache read</th>
+              <th>💵 Cost</th>
+              <th>📦 Shipped</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>🎭 Set terminal title to <code>🎭 Playwright</code> (iTerm2 AppleScript + tty probing)</td>
+              <td>23s</td>
+              <td>40,548</td>
+              <td>1,280</td>
+              <td>1,337</td>
+              <td>389,504</td>
+              <td>$0.0059</td>
+              <td>iTerm2 tab renamed</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>📝 Update Skool lesson assignment step to post in the <strong>community tab</strong> using the <strong>assignment hub</strong> guidelines</td>
+              <td>1m 30s</td>
+              <td>17,146</td>
+              <td>2,531</td>
+              <td>2,021</td>
+              <td>532,224</td>
+              <td>$0.0046</td>
+              <td><code>cbb9b47</code> pushed</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>✅ Re-verify the live lesson update on a fresh load</td>
+              <td>6s</td>
+              <td>19,280</td>
+              <td>231</td>
+              <td>35</td>
+              <td>107,904</td>
+              <td>$0.0023</td>
+              <td>Verified</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>🛠️ Reformat lesson into Skool-friendly emoji content (stray fences, empty paragraphs, images preserved) + add <code>fix-skool-lesson</code> skill</td>
+              <td>5m 29s</td>
+              <td>24,847</td>
+              <td>6,623</td>
+              <td>4,960</td>
+              <td>1,028,736</td>
+              <td>$0.0088</td>
+              <td><code>2a4fd52</code> pushed</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>🎥 Add related YouTube video at top of lesson, create <code>skills.html</code>, add <code>manage-skool-lessons</code> skill, nav links across site</td>
+              <td>17m 00s</td>
+              <td>54,895</td>
+              <td>16,572</td>
+              <td>7,732</td>
+              <td>5,042,944</td>
+              <td>$0.0274</td>
+              <td><code>e0b81de</code> pushed</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>🪟 Skills on home page + deploy-time footer + modal popup with markdown preview &amp; download; deploy to Fly</td>
+              <td>3m 03s</td>
+              <td>68,239</td>
+              <td>8,294</td>
+              <td>4,621</td>
+              <td>2,499,328</td>
+              <td>$0.0178</td>
+              <td><code>4b5d948</code> pushed &amp; deployed</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>🚀 Re-deploy + live modal/download verification</td>
+              <td>1m 22s</td>
+              <td>25,085</td>
+              <td>656</td>
+              <td>731</td>
+              <td>668,416</td>
+              <td>$0.0048</td>
+              <td>Verified live</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>👋 Add <code>community-introduction</code> skill (Delivery Pilot welcome template + Start Here links + intro video), card on skills/home, deploy</td>
+              <td>1m 24s</td>
+              <td>3,869</td>
+              <td>3,371</td>
+              <td>632</td>
+              <td>885,632</td>
+              <td>$0.0042</td>
+              <td><code>c3de818</code> pushed &amp; deployed</td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td>🖼️ Add <code>place-lesson-image</code> skill + <code>skool-add-image.mjs</code>; place <code>01_m2-v1-bot-architecture-guardrails.png</code> with caption in lesson 1.1; deploy</td>
+              <td>12m 50s</td>
+              <td>48,814</td>
+              <td>11,584</td>
+              <td>9,435</td>
+              <td>5,605,376</td>
+              <td>$0.0274</td>
+              <td><code>87927e9</code> pushed &amp; deployed</td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td>🗓️ Place <code>02_m2-v5-linkedin-schedule-timing.png</code> with caption in lesson 1.2</td>
+              <td>1m 06s</td>
+              <td>50,499</td>
+              <td>1,021</td>
+              <td>335</td>
+              <td>857,728</td>
+              <td>$0.0079</td>
+              <td>Skill applied; verified</td>
+            </tr>
+            <tr>
+              <td>11</td>
+              <td>📊 Build this report page (<code>session-report.html</code>)</td>
+              <td>~2m (live)</td>
+              <td>160,106</td>
+              <td>3,045</td>
+              <td>4,073</td>
+              <td>2,367,872</td>
+              <td>$0.0247</td>
+              <td>In progress at snapshot</td>
+            </tr>
+            <tr>
+              <th colspan="2">Total (as of 21:03:46 UTC)</th>
+              <th>~46m active</th>
+              <th>513,328</th>
+              <th>55,208</th>
+              <th>35,912</th>
+              <th>19,985,664</th>
+              <th>$0.1359</th>
+              <th>~20.6M tokens</th>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">
+        ⏱️ “Active time” = first user request to last response for each task (model + tool execution).
+        Wall clock from first request (19:33:35 UTC) to report generation (~21:04 UTC) is ~91 minutes;
+        the rest is time between messages. Task 11 is still running while this page is written.
+      </p>
+    </section>
+
+    <section>
+      <h2>🤖 Automation script runs (measured)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Script / check</th><th>Mode</th><th>Duration</th><th>Result</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>scripts/skool-fix.mjs</code></td><td>CLI</td><td>7.8 s</td><td>Lesson reformatted + verified (<code>SKOOL_PAGE_FIXED=true</code>)</td></tr>
+            <tr><td><code>scripts/skool-video.mjs</code> probe</td><td>CLI</td><td>5.1 s</td><td>Top video detected (<code>VIDEO_TOP_PRESENT=true</code>)</td></tr>
+            <tr><td><code>scripts/skool-add-image.mjs</code> dry / live</td><td>CLI</td><td>~12.8–13.5 s / ~21.1 s</td><td>Image + caption placed and verified (<code>IMAGE_ADDED=true</code>)</td></tr>
+            <tr><td>Skills modal live check</td><td>Playwright MCP</td><td>8.2 s</td><td>Modal content + download link rendered</td></tr>
+            <tr><td>Fly site deploy</td><td><code>fly deploy --remote-only</code></td><td>~30–60 s</td><td>Site live at playwright-docker-mcp.fly.dev</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>🧮 How the token estimate is calculated</h2>
+      <ul>
+        <li>📥 <strong>Input</strong> — fresh prompt/context tokens sent for each model call.</li>
+        <li>💾 <strong>Cache read</strong> — the repeated conversation context served from the provider's prompt cache on every call (counted separately from fresh input; this is why the total is large).</li>
+        <li>✍️ <strong>Output</strong> — tokens written in assistant messages (including tool calls).</li>
+        <li>🧠 <strong>Reasoning</strong> — internal reasoning tokens reported by the model.</li>
+        <li>🧮 <strong>Total processed</strong> = input + cache read + output + reasoning ≈ <strong>20,590,112</strong> tokens.</li>
+        <li>💵 Cost ≈ <strong>$0.1359</strong> (~14¢) for this session.</li>
+        <li>📌 Numbers are read from Kilo's local session DB after the work; the final row (this report) was still streaming when snapshotted, so treat it as ± a few thousand tokens.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <span>📊 Session report · <a href="index.html">🏠 Home</a></span>
+      <span><a href="skills.html">🧩 Skills</a> · <a href="session-timing.html">🕒 Session timing</a> · <span class="deploy-time" data-deploy-time>🚀 Deployed: loading…</span></span>
+    </div>
+  </footer>
+  <script src="assets/deploy-time.js" defer></script>
+</body>
+</html>
