@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💰 Cost Comparison — Playwright vs Claude in Chrome vs Browser MCP</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="index.html">🎭 <span>Playwright</span> Docker MCP</a>
+      <nav class="main" aria-label="Main navigation">
+        <a href="index.html">🏠 Home</a>
+        <a href="how-it-works.html">⚙️ How it works</a>
+        <a href="what-it-does.html">🎯 What it does</a>
+        <a href="why-use-it.html">💡 Why use it</a>
+        <a href="install-trigger.html">🚀 Install &amp; Trigger</a>
+        <a href="performance.html">⏱️ Performance</a>
+        <a href="session-timing.html">🕒 Session timing</a>
+        <a href="cost.html" aria-current="page">💰 Cost</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">💰 Cost comparison · verified 24 Dec 2026</span>
+      <h1>How much does this cost?</h1>
+      <p class="lead">
+        Comparing <strong>🎭 Playwright (this Docker MCP project)</strong>,
+        <strong>🧭 Claude in Chrome</strong>, and <strong>🧩 Browser MCP</strong>.
+        The software layer is free in the open-source options — the real bill is the
+        <strong>AI model / subscription</strong> plus optional hosting.
+      </p>
+      <div>
+        <span class="pill ok">🎭 Playwright software: $0</span>
+        <span class="pill ok">🧩 Browser MCP software: $0</span>
+        <span class="pill warn">🧭 Claude in Chrome: paid Claude plan required</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>📊 Cost comparison table</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cost item</th>
+              <th>🎭 Playwright Docker MCP (this project)</th>
+              <th>🧭 Claude in Chrome</th>
+              <th>🧩 Browser MCP</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>What it is</strong></td>
+              <td>Open-source Playwright MCP server in Docker or CLI on your machine</td>
+              <td>Anthropic's browser agent extension inside Chrome</td>
+              <td>Open-source Chrome extension + local MCP server (<code>npx @browsermcp/mcp@latest</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Software / license</strong></td>
+              <td><strong>$0</strong> — Playwright &amp; Playwright MCP are Apache-2.0 open source</td>
+              <td>Included in paid Claude plans; <strong>not available on Free</strong></td>
+              <td><strong>$0</strong> — Apache-2.0 open source (extension + local server)</td>
+            </tr>
+            <tr>
+              <td><strong>Required subscription</strong></td>
+              <td>None</td>
+              <td>
+                <strong>Pro</strong>: $20/mo monthly or $17/mo annual ($200 billed up front)<br>
+                <strong>Max</strong>: $100/mo<br>
+                <strong>Ultra</strong>: $200/mo<br>
+                <strong>Team</strong>: $25/seat/mo monthly or $20/seat/mo annual<br>
+                <strong>Enterprise</strong>: $20/seat/mo + usage at API rates (20-seat min)
+              </td>
+              <td>None — no account or paid tier shown; local-only on <code>127.0.0.1</code></td>
+            </tr>
+            <tr>
+              <td><strong>AI model / token cost</strong></td>
+              <td>Pay your model provider (or use your existing Kilo/LLM plan). This project ran on DeepSeek V4.1 Flash via OpenRouter — model-dependent, not billed by Playwright.</td>
+              <td>Included inside Claude plan usage limits (5-hour + weekly limits). Heavy use may need usage credits / higher tier.</td>
+              <td>Pay your own AI app/model (Claude Code, Cursor, Codex, etc.). Browser MCP claims fewer tokens per action because replies are one line instead of a full page snapshot.</td>
+            </tr>
+            <tr>
+              <td><strong>Infrastructure cost</strong></td>
+              <td>
+                Local: <strong>$0</strong> (Docker Desktop free for personal/small use; image 3.32 GB disk).<br>
+                Optional static-site hosting (this site on Fly.io): shared-cpu-1x, 256 MB, auto-stop — pay-per-use, typically near <strong>$0–5/mo</strong> at low traffic (check fly.io/pricing).
+              </td>
+              <td>$0 local infrastructure — vendor-hosted extension, no Docker or browser download.</td>
+              <td>$0 local infrastructure — Chrome extension + Node.js 20+ process; no Docker; runs in your real Chrome profile.</td>
+            </tr>
+            <tr>
+              <td><strong>Per-task incremental cost</strong></td>
+              <td><strong>$0 software</strong> + tokens + electricity. Measured: emoji title task <strong>6.14 s</strong>; assignment section <strong>18.97 s</strong>.</td>
+              <td><strong>$0 extra</strong> while you stay inside your plan quota; otherwise subscription/credits.</td>
+              <td><strong>$0 software</strong> + tokens (not benchmarked in this repo).</td>
+            </tr>
+            <tr>
+              <td><strong>1 user, light use (monthly)</strong></td>
+              <td><strong>$0</strong> software + model tokens (e.g. cents per task with a cheap model)</td>
+              <td><strong>$20/mo</strong> Pro monthly (or $17/mo annual) minimum — $0 extra if you already subscribe</td>
+              <td><strong>$0</strong> + your AI model tokens</td>
+            </tr>
+            <tr>
+              <td><strong>5-person team (monthly)</strong></td>
+              <td><strong>$0 licenses</strong> + 5× model tokens (+ optional Fly hosting)</td>
+              <td><strong>$125/mo</strong> (5 × $25 Team monthly) or <strong>$100/mo</strong> annual ($20/seat); Premium seats $125/$100 each</td>
+              <td><strong>$0 licenses</strong> + 5× model tokens</td>
+            </tr>
+            <tr>
+              <td><strong>Free tier?</strong></td>
+              <td>✅ Fully free software — only pay the LLM</td>
+              <td>❌ Claude in Chrome is not in the Free plan</td>
+              <td>✅ Fully free local software — only pay the LLM</td>
+            </tr>
+            <tr>
+              <td><strong>Local footprint</strong></td>
+              <td>Docker image 3.32 GB + Chromium; ~0.6 s container startup; isolated profile</td>
+              <td>Chrome extension only; uses browser session</td>
+              <td>Chrome extension + local Node process; uses your everyday Chrome profile</td>
+            </tr>
+            <tr>
+              <td><strong>Best for</strong></td>
+              <td>Reproducible automation, CI, Kilo/agent workflows, isolated logged-in sessions</td>
+              <td>People already on Claude Pro/Max who want browser help without setup</td>
+              <td>Using your real signed-in Chrome with a human-visible tab and minimal setup</td>
+            </tr>
+            <tr>
+              <td><strong>Key caveat</strong></td>
+              <td>Cold build ~55 s; needs flags <code>--browser chromium --isolated</code>; you manage auth export</td>
+              <td>Subscription limits apply; $20/mo minimum for access</td>
+              <td>Extension updates can require permission re-approval; first run needs 6-digit Allow code; attaches to your real browser</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">
+        Prices exclude tax. Claude plan prices verified from claude.com/pricing on 24 Dec 2026;
+        Playwright and Browser MCP are Apache-2.0 open source with no license fee.
+        Token costs depend entirely on the model you connect.
+      </p>
+    </section>
+
+    <section>
+      <h2>🧮 Illustrative token cost per task (50K input + 5K output tokens)</h2>
+      <p class="muted">
+        Rough example to show why the model matters more than the browser tool. Actual usage for
+        this project was not token-metered; Playwright and Browser MCP would both pay these API
+        rates (or use your existing subscription/credits).
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Claude API model</th><th>Input / MTok</th><th>Output / MTok</th><th>Estimated cost per task</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Haiku 5.5</td><td>$0.10</td><td>$0.50</td><td><strong>~$0.008</strong></td></tr>
+            <tr><td>Sonnet 5.6</td><td>$2.00</td><td>$10.00</td><td><strong>~$0.15</strong></td></tr>
+            <tr><td>Opus 5.6</td><td>$4.00</td><td>$20.00</td><td><strong>~$0.30</strong></td></tr>
+            <tr><td>Fable 5.2</td><td>$8.00</td><td>$40.00</td><td><strong>~$0.60</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>🏷️ What this project itself costs</h2>
+      <div class="cards">
+        <div class="card">
+          <span class="emoji">🎭</span>
+          <h3>Playwright software</h3>
+          <p class="muted"><strong>$0</strong> — Apache-2.0; Docker image built locally.</p>
+        </div>
+        <div class="card">
+          <span class="emoji">🐳</span>
+          <h3>Docker</h3>
+          <p class="muted"><strong>$0</strong> personal/small-business tier; 3.32 GB disk for the image.</p>
+        </div>
+        <div class="card">
+          <span class="emoji">🌍</span>
+          <h3>Fly.io static site</h3>
+          <p class="muted">One shared-cpu-1x 256 MB machine with auto-stop; pay-per-use, low traffic is typically free or a few dollars/month.</p>
+        </div>
+        <div class="card">
+          <span class="emoji">🧠</span>
+          <h3>AI model</h3>
+          <p class="muted">Billed by your provider (DeepSeek via OpenRouter / Kilo in this run).</p>
+        </div>
+      </div>
+      <div class="callout">
+        <p>
+          <strong>💡 Bottom line:</strong> if you already pay for an LLM or Claude plan,
+          <strong>Playwright</strong> and <strong>Browser MCP</strong> add <strong>$0</strong> in
+          software/subscription cost. <strong>Claude in Chrome</strong> adds a Claude subscription
+          (<strong>$20/mo Pro monthly, $17/mo annual</strong>) unless you already have one.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>📚 Sources</h2>
+      <ul>
+        <li>🧭 Claude plans &amp; pricing: <a href="https://claude.com/pricing">claude.com/pricing</a> (Pro $20/mo monthly, $17/mo annual; Max $100; Ultra $200; Team $25/$20 per seat; Claude in Chrome included from Pro up)</li>
+        <li>🎭 Playwright &amp; Playwright MCP: <a href="https://playwright.dev/">playwright.dev</a> — Apache-2.0 open source</li>
+        <li>🧩 Browser MCP: <a href="https://browsermcp.io/">browsermcp.io</a> · <a href="https://github.com/browsermcp/mcp">github.com/browsermcp/mcp</a> — Apache-2.0, local-only architecture</li>
+        <li>💵 Token example arithmetic from the Anthropic API rates shown on claude.com/pricing (Haiku 5.5, Sonnet 5.6, Opus 5.6, Fable 5.2)</li>
+      </ul>
+    </section>
+
+    <section class="explore">
+      <h2>🔗 Related pages</h2>
+      <div class="explore-grid">
+        <a href="index.html">🏠 Home <small>Back to overview</small></a>
+        <a href="how-it-works.html">⚙️ How it works <small>Architecture</small></a>
+        <a href="what-it-does.html">🎯 What it does <small>The Skool result</small></a>
+        <a href="why-use-it.html">💡 Why use it <small>Benefits</small></a>
+        <a href="install-trigger.html">🚀 Install &amp; Trigger <small>Setup commands</small></a>
+        <a href="performance.html">⏱️ Performance <small>Core timings</small></a>
+        <a href="session-timing.html">🕒 Session timing <small>17m 46s breakdown</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <span>💰 Cost comparison · <a href="index.html">🏠 Home</a></span>
+      <span><a href="session-timing.html">🕒 Session timing</a> · <a href="performance.html">⏱️ Performance</a></span>
+    </div>
+  </footer>
+</body>
+</html>

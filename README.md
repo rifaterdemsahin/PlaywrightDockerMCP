@@ -24,6 +24,7 @@ node scripts/skool-emoji.mjs --timing=out/skool-emoji-docker.json
 - 🎯 [What it does](what-it-does.html)
 - 💡 [Why use it](why-use-it.html)
 - 🕒 [Session timing page](session-timing.html) · [markdown](docs/SESSION_TIMING.md)
+- 💰 [Cost comparison: Playwright vs Claude in Chrome vs Browser MCP](cost.html)
 - 📝 [Add Skool assignment skill](.kilo/skill/add-skool-assignment/SKILL.md)
 
 ## 🧠 DeepSeek + Playwright vs Browser MCP
