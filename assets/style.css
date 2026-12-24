@@ -694,6 +694,33 @@ body.modal-open {
   gap: 8px;
 }
 
+.range-filter {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.range-btn {
+  padding: 6px 10px;
+  font-size: 0.82rem;
+}
+
+.range-btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #06251f;
+}
+
+.range-btn[aria-pressed="true"]:hover {
+  color: #06251f;
+}
+
+#tasks-table tbody tr.empty-row td {
+  text-align: center;
+  color: var(--muted);
+  padding: 18px 10px;
+}
+
 .pager span {
   color: var(--muted);
   font-size: 0.85rem;
