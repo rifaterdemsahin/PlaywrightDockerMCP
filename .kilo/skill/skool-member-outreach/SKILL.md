@@ -9,7 +9,8 @@ Send a personalized member progression message (from the generated plan) to a Sk
 
 ## ✅ Prerequisites
 
-- Member plan generated: `node scripts/skool-members.mjs --cli --member="<Name>"` → `out/member-plan-<username>.json` (contains `plan.draftMessage`).
+- Member onboarding answers scraped first (when present): `node scripts/skool-member-answers.mjs --cli --member="<Name>"` — reads the member card → Membership → Questions tab (goals, niche, track) into `out/member-answers.json`.
+- Member plan generated: `node scripts/skool-members.mjs --cli --member="<Name>"` → `out/member-plan-<username>.json` (contains `plan.draftMessage`). The plan always includes **related courses picked from the answered questions**; VIP plans include the onsite courses invite with the Module 2 Index link.
 - Skool session storage fresh (`.secrets/skool-state.json`).
 
 ## 🤖 Fast path

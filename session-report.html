@@ -28,7 +28,7 @@
 
   <main class="wrap">
     <section class="hero">
-      <span class="eyebrow">📊 Session report · 24 Dec 2026 · 19:33–21:41 UTC</span>
+      <span class="eyebrow">📊 Session report · 24–25 Dec 2026 · 19:33–00:18 UTC</span>
       <h1>What got done, how long it took &amp; how many tokens it used</h1>
       <p class="lead">
         One page summary of the work completed in this session: Skool lesson updates,
@@ -37,10 +37,10 @@
         Kilo session telemetry (<code>~/.local/share/kilo/kilo.db</code>) and rounded.
       </p>
       <div>
-        <span class="pill ok">🕒 Wall clock: ~127 min</span>
-        <span class="pill ok">⚡ Active agent time: ~61 min</span>
-        <span class="pill">🧮 ~27.6M tokens processed</span>
-        <span class="pill">💵 $0.1944 (~19¢)</span>
+        <span class="pill ok">🕒 Wall clock: ~285 min</span>
+        <span class="pill ok">⚡ Active agent time: ~95 min</span>
+        <span class="pill">🧮 ~48.7M tokens processed</span>
+        <span class="pill">💵 $0.3259 (~33¢)</span>
       </div>
     </section>
 
@@ -49,28 +49,27 @@
       <div class="cards">
         <div class="card">
           <span class="emoji">📥</span>
-          <h3><span data-total="input">798,263</span> input tokens</h3>
+          <h3><span data-total="input">1,317,969</span> input tokens</h3>
           <p class="muted">Fresh prompt tokens sent to the model (excluding cache reads).</p>
         </div>
         <div class="card">
           <span class="emoji">🧠</span>
-          <h3><span data-total="cache">26,655,488</span> cache reads</h3>
+          <h3><span data-total="cache">47,171,968</span> cache reads</h3>
           <p class="muted">Repeated conversation context served from cache — the bulk of processed tokens.</p>
         </div>
         <div class="card">
           <span class="emoji">✍️</span>
-          <h3><span data-total="generated">128,554</span> generated tokens</h3>
-          <p class="muted"><span data-total="output">78,645</span> output + <span data-total="reasoning">49,909</span> reasoning tokens.</p>
+          <h3><span data-total="generated">197,628</span> generated tokens</h3>
+          <p class="muted"><span data-total="output">121,551</span> output + <span data-total="reasoning">76,077</span> reasoning tokens.</p>
         </div>
         <div class="card">
           <span class="emoji">🧮</span>
-          <h3>~<span data-total="processed">27,582,305</span> tokens total</h3>
+          <h3>~<span data-total="processed">48,687,565</span> tokens total</h3>
           <p class="muted">Input + cache reads + output + reasoning processed (<span id="stats-range-label">All time</span>).</p>
         </div>
       </div>
       <p class="muted">
-        Totals captured at <strong>21:38:27 UTC</strong> after task 14; task 15 (time in date + Last 10 min filter,
-        this update) is still running and is not included in the totals row.
+        Totals captured at <strong>00:17:09 UTC (25 Dec)</strong> during task 21; task 21 (answer-tailored VIP outreach + task page update) is still running and its row is a live snapshot.
         Cost is the model-spend estimate reported by Kilo for
         <code>deepseek-ai/DeepSeek-V4.1-Flash-1214</code> (DeepInfra).
       </p>
@@ -289,34 +288,106 @@
             <tr data-date="2026-12-24T21:38:27Z">
               <td data-sort="15">15</td>
               <td data-sort="2026-12-24T21:38:27Z">24 Dec 2026 · 21:38 UTC</td>
-              <td>🕒 Add time to Date column + Last 10 minutes filter (this update)</td>
-              <td data-sort="0">live</td>
-              <td data-sort="0">—</td>
-              <td data-sort="0">—</td>
-              <td data-sort="0">—</td>
-              <td data-sort="0">—</td>
-              <td data-sort="0">—</td>
+              <td>🕒 Add time to Date column + Last 10 minutes filter</td>
+              <td data-sort="146">2m 26s</td>
+              <td data-sort="20405">20,405</td>
+              <td data-sort="5168">5,168</td>
+              <td data-sort="3461">3,461</td>
+              <td data-sort="1720448">1,720,448</td>
+              <td data-sort="0.0096">$0.0096</td>
+              <td><code>46e9ce5</code> pushed &amp; deployed</td>
+            </tr>
+            <tr data-date="2026-12-24T23:24:08Z">
+              <td data-sort="16">16</td>
+              <td data-sort="2026-12-24T23:24:08Z">24 Dec 2026 · 23:24 UTC</td>
+              <td>🧑‍✈️ Member progression: spec doc, members scraper/plan generator (68 members, levels, interests) and public Levels page + deploy</td>
+              <td data-sort="338">5m 38s</td>
+              <td data-sort="45332">45,332</td>
+              <td data-sort="13617">13,617</td>
+              <td data-sort="6749">6,749</td>
+              <td data-sort="4609792">4,609,792</td>
+              <td data-sort="0.0240">$0.0240</td>
+              <td><code>6e935ea</code> pushed &amp; deployed</td>
+            </tr>
+            <tr data-date="2026-12-24T23:35:26Z">
+              <td data-sort="17">17</td>
+              <td data-sort="2026-12-24T23:35:26Z">24 Dec 2026 · 23:35 UTC</td>
+              <td>👤 Run progression plan for one member — Samuel Chan (Passenger): personalised plan + draft + single-member CLI support</td>
+              <td data-sort="89">1m 29s</td>
+              <td data-sort="38457">38,457</td>
+              <td data-sort="2807">2,807</td>
+              <td data-sort="671">671</td>
+              <td data-sort="1991424">1,991,424</td>
+              <td data-sort="0.0106">$0.0106</td>
+              <td><code>1b0b597</code> pushed</td>
+            </tr>
+            <tr data-date="2026-12-24T23:50:43Z">
+              <td data-sort="18">18</td>
+              <td data-sort="2026-12-24T23:50:43Z">24 Dec 2026 · 23:50 UTC</td>
+              <td>✍️ Update Passenger wording ("always invited to cohort events or watch them") + ask to complete the 📝 Assignment after the lesson; regenerate plan + deploy</td>
+              <td data-sort="11">11s</td>
+              <td data-sort="6122">6,122</td>
+              <td data-sort="995">995</td>
+              <td data-sort="358">358</td>
+              <td data-sort="579840">579,840</td>
+              <td data-sort="0.0027">$0.0027</td>
+              <td><code>13dfd67</code> pushed &amp; deployed</td>
+            </tr>
+            <tr data-date="2026-12-24T23:51:17Z">
+              <td data-sort="19">19</td>
+              <td data-sort="2026-12-24T23:51:17Z">24 Dec 2026 · 23:51 UTC</td>
+              <td>💬 Idempotent DM sender (<code>skool-dm.mjs</code>): check chat history + sent log first, send once, verify persisted; never spam — sent to Samuel Chan once; skill + spec guardrails + deploy</td>
+              <td data-sort="309">5m 09s</td>
+              <td data-sort="33186">33,186</td>
+              <td data-sort="9187">9,187</td>
+              <td data-sort="4127">4,127</td>
+              <td data-sort="4619648">4,619,648</td>
+              <td data-sort="0.0207">$0.0207</td>
+              <td><code>212cbef</code> pushed &amp; deployed</td>
+            </tr>
+            <tr data-date="2026-12-24T23:57:02Z">
+              <td data-sort="20">20</td>
+              <td data-sort="2026-12-24T23:57:02Z">24 Dec 2026 · 23:57 UTC</td>
+              <td>🎫 VIP outreach: add onsite courses mention (Module 2 Index) to VIP messages; fixed VIP flag detection (20 VIPs); sent one message each to first 10 VIPs</td>
+              <td data-sort="458">7m 38s</td>
+              <td data-sort="42102">42,102</td>
+              <td data-sort="3217">3,217</td>
+              <td data-sort="4072">4,072</td>
+              <td data-sort="3262336">3,262,336</td>
+              <td data-sort="0.0159">$0.0159</td>
+              <td>10 VIP DMs sent, persisting log</td>
+            </tr>
+            <tr data-date="2026-12-25T00:03:25Z">
+              <td data-sort="21">21</td>
+              <td data-sort="2026-12-25T00:03:25Z">25 Dec 2026 · 00:03 UTC</td>
+              <td>🧠 Check onboarding answers (Membership → Questions) → tailor "related courses" in the message → send remaining 10 VIPs + update this tasks page</td>
+              <td data-sort="824">~14m live</td>
+              <td data-sort="334102">334,102</td>
+              <td data-sort="7915">7,915</td>
+              <td data-sort="6730">6,730</td>
+              <td data-sort="3732992">3,732,992</td>
+              <td data-sort="0.0480">$0.0480</td>
               <td>In progress at snapshot</td>
             </tr>
           </tbody>
           <tfoot>
             <tr>
-              <th colspan="3">Total (<span id="totals-range-label">All time</span>, as of 21:38:27 UTC)</th>
-              <th data-total="time">59m 34s active</th>
-              <th data-total="input">798,263</th>
-              <th data-total="output">78,645</th>
-              <th data-total="reasoning">49,909</th>
-              <th data-total="cache">26,655,488</th>
-              <th data-total="cost">$0.1944</th>
-              <th data-total="total">~27.6M tokens</th>
+              <th colspan="3">Total (<span id="totals-range-label">All time</span>, as of 00:17:09 UTC 25 Dec)</th>
+              <th data-total="time">95m 49s active</th>
+              <th data-total="input">1,317,969</th>
+              <th data-total="output">121,551</th>
+              <th data-total="reasoning">76,077</th>
+              <th data-total="cache">47,171,968</th>
+              <th data-total="cost">$0.3259</th>
+              <th data-total="total">~48.7M tokens</th>
             </tr>
           </tfoot>
         </table>
       </div>
       <p class="muted">
         ⏱️ “Active time” = first user request to last response for each task (model + tool execution).
-        Wall clock from first request (19:33:35 UTC) to this update (~21:41 UTC) is ~127 minutes;
-        the rest is time between messages. Task 15 (time in Date column + Last 10 min filter) is in progress at snapshot.
+        Wall clock from first request (19:33:35 UTC 24 Dec) to this update (~00:18 UTC 25 Dec) is ~285 minutes;
+        the rest is time between messages. Task 21 (answers-tailored VIP outreach + this page update) is in progress at snapshot.
         Dates are shown in UTC; the Last 10 min filter is relative to your current clock.
       </p>
     </section>
@@ -346,9 +417,9 @@
         <li>💾 <strong>Cache read</strong> — the repeated conversation context served from the provider's prompt cache on every call (counted separately from fresh input; this is why the total is large).</li>
         <li>✍️ <strong>Output</strong> — tokens written in assistant messages (including tool calls).</li>
         <li>🧠 <strong>Reasoning</strong> — internal reasoning tokens reported by the model.</li>
-        <li>🧮 <strong>Total processed</strong> = input + cache read + output + reasoning ≈ <strong>27,582,305</strong> tokens for tasks 1–14.</li>
-        <li>💵 Cost ≈ <strong>$0.1944</strong> (~19¢) for this session up to task 14.</li>
-        <li>📌 Numbers are read from Kilo's local session DB after each task; task 15 was still streaming when snapshotted, so its row is shown as live/— and excluded from the totals until the next refresh.</li>
+        <li>🧮 <strong>Total processed</strong> = input + cache read + output + reasoning ≈ <strong>48,687,565</strong> tokens for tasks 1–21 (task 21 live snapshot).</li>
+        <li>💵 Cost ≈ <strong>$0.3259</strong> (~33¢) for this session up to task 21 snapshot.</li>
+        <li>📌 Numbers are read from Kilo's local session DB after each task; task 21 was still streaming when snapshotted, so its row is a live snapshot (included in totals at 00:17:09 UTC).</li>
       </ul>
     </section>
   </main>

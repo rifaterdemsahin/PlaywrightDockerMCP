@@ -10,6 +10,15 @@ const memberArg = args.find((a) => a.startsWith("--member="))?.slice("--member="
 const url = "https://www.skool.com/delivery-pilot-8938/-/members";
 const outDir = path.join(root, "out");
 fs.mkdirSync(outDir, { recursive: true });
+const answersPath = path.join(outDir, "member-answers.json");
+let answersStore = {};
+if (fs.existsSync(answersPath)) {
+  try {
+    answersStore = JSON.parse(fs.readFileSync(answersPath, "utf8"));
+  } catch {
+    answersStore = {};
+  }
+}
 
 const LEVELS = {
   1: { name: "Passenger", emoji: "🧳", benefit: 'Unlock "🏅 Students → Certified Architect Professional"; you are always invited to cohort events or watch them.', nextStep: "Introduce yourself in the Community tab, finish one lesson from the classroom, then complete the 📝 Assignment for that lesson.", leaderboard: "Write your intro post", points: 5 },
@@ -63,20 +72,117 @@ function extractScore(member) {
   return c.map((x) => `${x.emoji} ${x.name}`).join(" + ");
 }
 
+const ONSITE_COURSE_URL =
+  "https://www.skool.com/delivery-pilot-8938/classroom/37b310a6?md=3dfbf96dee7b4a169956917609ad4e8a";
+
+function answersInsights(member) {
+  const qa = (member.answers || []).filter(
+    (x) => x && x.question && x.answer && !/has not answered/i.test(x.question) && String(x.answer).trim()
+  );
+  const find = (re) => qa.find((x) => re.test(x.question))?.answer?.trim() || "";
+  return {
+    qa,
+    goal: find(/hope|goal/i),
+    niche: find(/niche|interest/i),
+    track: find(/track|path/i),
+  };
+}
+
+function answerCourseKeys(goal, niche, track) {
+  const keys = [];
+  const add = (k) => {
+    if (COURSES[k] && !keys.includes(k)) keys.push(k);
+  };
+  const all = `${goal} ${niche} ${track}`.toLowerCase();
+  if (/certif|exam/.test(all)) {
+    add("examPrep");
+    add("architect");
+  }
+  if (/founder|business|own business|fba|succeed|automat|running my business|monet|sales|client/.test(all)) {
+    add("agents");
+    add("deliveryPilot");
+  }
+  if (/teach|mentor/.test(all)) {
+    add("deliveryPilot");
+    add("cohorts");
+  }
+  if (/agent|agi|real-world|adapts|secure|workflow|create/.test(all)) {
+    add("agents");
+  }
+  if (/trains|learns|data|patterns|learn|trends|smarter|stronger/.test(all)) {
+    add("associate");
+    add("doSessions");
+  }
+  if (/referans|refer|network|cohort/.test(all)) {
+    add("cohorts");
+  }
+  if (/not sure|help me choose/.test(all)) {
+    add("cohorts");
+    add("doSessions");
+  }
+  return keys;
+}
+
+function answerTail(goal, niche, track) {
+  const all = `${goal} ${niche} ${track}`.toLowerCase();
+  if (/not sure|help me choose/.test(all)) return "We'll start with the foundations and choose the best track together.";
+  if (/founder|own business|fba|succeed|automat|running my business/.test(all)) return "Let's turn that into a business workflow you can ship.";
+  if (/teach|mentor/.test(all)) return "Teaching and mentoring is the fastest way to level up — share what you know in the Community tab.";
+  if (/secure/.test(all)) return "We'll build guardrails and security thinking into your agent work.";
+  if (/certif|exam/.test(all)) return "Let's get you certified — start with Exam Prep and pick your path.";
+  if (/agent|agi|workflow/.test(all)) return "Let's get you building agents that do real work.";
+  if (/learn|trend|train/.test(all)) return "Let's turn that into a weekly learning habit — one lesson at a time.";
+  return "Let's turn your goal into your next shipped result.";
+}
+
 function buildPlan(member) {
   const level = LEVELS[member.level] || LEVELS[1];
   const firstName = (member.name || "there").split(/\s+/)[0];
-  const courses = pickCourses(member.bio);
+  const { qa, goal, niche, track } = answersInsights(member);
+  const bioCourses = pickCourses(member.bio);
+  const answerKeys = answerCourseKeys(goal, niche, track);
+  const combined = [];
+  for (const k of answerKeys) {
+    const c = COURSES[k];
+    if (c && !combined.find((x) => x.name === c.name)) combined.push(c);
+  }
+  for (const c of bioCourses) {
+    if (!combined.find((x) => x.name === c.name)) combined.push(c);
+  }
+  const courses = combined.slice(0, 3);
   const courseLine = courses.map((c) => `${c.emoji} ${c.name}: ${c.url}`).join("\n");
   const greet = `👋 Hi ${firstName}! You're a ${level.emoji} ${level.name} (Level ${member.level}) at Delivery Pilot.`;
   const benefit = `${level.emoji} ${level.benefit}`;
   const next = `🚀 Next step: ${level.nextStep}`;
+  const vipLine = member.vip
+    ? `🎫 VIP member: you're invited to our onsite courses and sessions — start with the Module 2 Index: ${ONSITE_COURSE_URL}`
+    : null;
+  const answerLines = [];
+  if (goal) answerLines.push(`🎯 Your goal from our questions: ${goal}`);
+  if (niche) answerLines.push(`🔎 Your niche: ${niche}`);
+  if (track) answerLines.push(`🛤️ Your track: ${track}`);
+  const answerLine = qa.length ? answerTail(goal, niche, track) : null;
+  const coursesLabel = qa.length
+    ? "✅ Related courses picked from your answers:"
+    : "📚 Courses for you (based on your interests):";
   const leaderboard = `🏅 Leaderboard: ${level.leaderboard} (+${level.points} pts), then share it in the Community tab so you start climbing!`;
   const inactivity =
     /(\d+)\s*d ago/.exec(member.active || "") && parseInt(/(\d+)\s*d ago/.exec(member.active)[1], 10) >= 14
       ? `👋 It's been a little while — one small step today is all it takes to get back on the board.`
       : null;
-  const message = [greet, inactivity, benefit, next, `📚 Courses for you (based on your interests):\n${courseLine}`, leaderboard, "Any questions, just reply here. 🙌", "Erdem"]
+  const message = [
+    greet,
+    inactivity,
+    vipLine,
+    ...answerLines,
+    answerLine,
+    benefit,
+    next,
+    `${coursesLabel}\n${courseLine}`,
+    leaderboard,
+    "Any questions, just reply here. 🙌",
+    "Erdem",
+  ]
     .filter(Boolean)
     .join("\n");
 
@@ -88,6 +194,7 @@ function buildPlan(member) {
     nextStep: level.nextStep,
     leaderboardAction: level.leaderboard,
     leaderboardPoints: level.points,
+    answers: qa,
     recommendedCourses: courses,
     draftMessage: message,
   };
@@ -112,8 +219,9 @@ const scrapeFunction = `async () => {
       const link = card.querySelector('a[href*="?g=delivery-pilot-8938"]');
       const levelMatch = outerLines[0] && /^\\d+$/.test(outerLines[0]) ? parseInt(outerLines[0], 10) : 1;
       let name = coreLines[0] || lines[0] || 'Unknown';
-      let vip = false;
-      if (/\\(VIP\\)|\\(Premium\\)/.test(name)) { vip = true; }
+      const badgeText = coreLines.concat(lines).join(' ');
+      const vip = /\\(VIP\\)/i.test(badgeText);
+      const premium = /\\(Premium\\)/i.test(badgeText);
       name = name.replace(/\\s*\\((VIP|Premium)\\)\\s*/g, '').trim();
       const usernameLine = (coreLines.find((l) => l.startsWith('@')) || lines.find((l) => l.startsWith('@')) || '');
       const username = usernameLine.replace(/^@/, '');
@@ -134,6 +242,7 @@ const scrapeFunction = `async () => {
         level: levelMatch,
         name,
         vip,
+        premium,
         username,
         profileUrl: link ? link.getAttribute('href') : '',
         bio,
@@ -186,11 +295,12 @@ if (!members.length) {
   process.exit(1);
 }
 
-// normalise + plan
+// normalise + plan (attach scraped onboarding answers when available)
 members = members.map((m) => {
   const level = LEVELS[m.level] ? m.level : 1;
   const lvl = LEVELS[level];
-  const norm = { ...m, level, levelName: lvl.name, levelEmoji: lvl.emoji };
+  const answers = answersStore[m.username]?.questions || [];
+  const norm = { ...m, level, levelName: lvl.name, levelEmoji: lvl.emoji, answers };
   return { ...norm, plan: buildPlan(norm) };
 });
 
@@ -269,6 +379,34 @@ if (memberArg) {
   console.log("--- DRAFT MESSAGE ---");
   console.log(t.plan.draftMessage);
   console.log("--- END DRAFT ---");
+  process.exit(0);
+}
+
+if (args.includes("--vip")) {
+  const vips = members.filter((m) => m.vip);
+  for (const t of vips) {
+    const slug = t.username || t.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    const singlePlan = {
+      scrapedAt: summary.scrapedAt,
+      member: {
+        level: t.level,
+        levelName: t.levelName,
+        name: t.name,
+        username: t.username,
+        vip: t.vip,
+        bio: t.bio,
+        active: t.active,
+        joined: t.joined,
+        membership: t.membership,
+        source: t.source,
+        profileUrl: t.profileUrl,
+      },
+      plan: t.plan,
+    };
+    fs.writeFileSync(path.join(outDir, `member-plan-${slug}.json`), JSON.stringify(singlePlan, null, 2));
+    console.log(`VIP_PLAN=${slug}|${t.name}|${t.levelName}|${t.membership}`);
+  }
+  console.log(`VIP_COUNT=${vips.length}`);
   process.exit(0);
 }
 

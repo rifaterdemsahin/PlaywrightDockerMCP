@@ -50,14 +50,17 @@ const profileUrl = member.profileUrl.startsWith("http")
 // markers used to detect the message in chat history (must match rendered message)
 const markers = [
   "Passenger (Level 1)",
+  "Boarding (Level 2)",
+  "Navigator (Level 3)",
   "always invited to cohort events",
   "Assignment for that lesson",
   "Write your intro post",
+  "invited to our onsite courses",
+  "Module 2 Index",
 ].filter((m) => norm(message).includes(norm(m)));
-if (!markers.length) {
-  // fallback: first 40 chars of the first two lines
-  markers.push(norm(message).slice(0, 40));
-}
+// always include the first line as a unique marker for this specific message
+const firstLine = norm(message.split("\n")[0]);
+if (firstLine) markers.push(firstLine);
 
 // local sent log guard
 let sentLog = {};
